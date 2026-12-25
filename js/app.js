@@ -86,11 +86,17 @@
 
   /* ---------- Nav ---------- */
   var burger = $("#burger"), navLinks = $("#navLinks");
-  burger.addEventListener("click", function () {
-    var open = navLinks.classList.toggle("open");
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
-  });
-  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { navLinks.classList.remove("open"); }); });
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  burger.addEventListener("click", function () { setMenu(!navLinks.classList.contains("open")); });
+  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  addEventListener("resize", function () { if (innerWidth > 860) setMenu(false); });
   var sections = ["home", "about", "services", "projects", "play", "contact"];
   window.addEventListener("scroll", function () {
     var current = "home";
@@ -137,9 +143,12 @@
   /* ---------- Starfield ---------- */
   (function stars() {
     var c = $("#starfield"), ctx = c.getContext("2d"), pts = [];
+    var lastW = 0;
     function size() {
+      if (Math.abs(innerWidth - lastW) < 2 && pts.length) { c.height = innerHeight; return; }
+      lastW = innerWidth;
       c.width = innerWidth; c.height = innerHeight;
-      pts = Array.from({ length: Math.min(160, innerWidth / 9) }, function () {
+      pts = Array.from({ length: Math.min(innerWidth < 640 ? 70 : 160, innerWidth / 9) }, function () {
         return { x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.4 + .3, s: Math.random() * .18 + .04, tw: Math.random() * Math.PI * 2 };
       });
     }
@@ -166,7 +175,7 @@
 
     function build() {
       var rect = canvas.getBoundingClientRect();
-      var dpr = Math.min(devicePixelRatio || 1, 2);
+      var dpr = Math.min(devicePixelRatio || 1, rect.width < 640 ? 1.5 : 2);
       W = rect.width; H = rect.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -177,7 +186,7 @@
       var dw = cropW * scale, dh = cropH * scale;
       var ox = (W - dw) / 2, oy = (H - dh) / 2;
       var off = document.createElement("canvas");
-      var step = W < 480 ? 4 : 3.4;
+      var step = W < 480 ? 4.6 : 3.4;
       off.width = Math.ceil(dw / step); off.height = Math.ceil(dh / step);
       var octx = off.getContext("2d");
       octx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, off.width, off.height);
@@ -200,19 +209,32 @@
         }
       }
     }
-    var resizeT;
-    addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(build, 220); });
-    canvas.addEventListener("pointermove", function (e) {
+    var resizeT, lastPW = innerWidth;
+    addEventListener("resize", function () {
+      if (Math.abs(innerWidth - lastPW) < 2) return; /* mobile URL-bar show/hide */
+      lastPW = innerWidth;
+      clearTimeout(resizeT); resizeT = setTimeout(build, 220);
+    });
+    function setMouse(e) {
       var r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    }
+    canvas.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") setMouse(e); });
+    canvas.addEventListener("pointerdown", setMouse); /* tap = scatter burst */
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      canvas.addEventListener(ev, function () {
+        setTimeout(function () { mouse.x = -9999; mouse.y = -9999; }, 450);
+      });
     });
-    canvas.addEventListener("pointerleave", function () { mouse.x = -9999; mouse.y = -9999; });
+    var portraitVisible = true;
+    new IntersectionObserver(function (en) { portraitVisible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
     addEventListener("scroll", function () {
       var r = canvas.getBoundingClientRect();
       disperse = Math.max(0, Math.min(1, -r.top / (r.height * 0.85)));
     }, { passive: true });
 
     (function loop() {
+      if (!portraitVisible || !W) { requestAnimationFrame(loop); return; }
       ctx.clearRect(0, 0, W, H);
       for (var n = 0; n < particles.length; n++) {
         var p = particles[n];
@@ -264,6 +286,9 @@
     var W = 0, H = 0, blocks = [], score = 0, lives = 3, total = 0;
     var paddle = { w: 110, h: 10, x: 0 }, ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7 };
     var playing = false, auto = true, keys = {}, running = false;
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); return this; };
+    }
 
     function buildBlocks() {
       blocks = [];
@@ -287,21 +312,21 @@
     }
     function resetBall() {
       ball.x = W / 2; ball.y = H - 70;
-      var a = (Math.random() * .7 - .35) - Math.PI / 2, sp = Math.max(4.2, H / 115);
+      var a = (Math.random() * .7 - .35) - Math.PI / 2, sp = Math.max(3.6, Math.min(W, H) / 95);
       ball.vx = Math.cos(a) * sp; ball.vy = Math.sin(a) * sp;
     }
     function reset() {
       score = 0; lives = 3; buildBlocks(); resetBall();
       paddle.x = W / 2 - paddle.w / 2;
       $("#gameScore").textContent = "0"; $("#gameLives").textContent = "3";
-      $("#gameHint").textContent = auto ? "Click or move to play" : "Break them all";
+      $("#gameHint").textContent = auto ? (matchMedia("(pointer:coarse)").matches ? "Tap and drag to play" : "Click or move to play") : "Break them all";
     }
     function size() {
-      var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width < 640 ? 1.5 : 2);
       W = r.width; H = r.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      paddle.w = Math.max(80, W * 0.16);
+      paddle.w = Math.max(88, W * (W < 640 ? 0.26 : 0.16));
       reset();
     }
     function takeControl() {
@@ -379,7 +404,12 @@
       if (running && W) { step(); draw(); }
       requestAnimationFrame(loop);
     })();
-    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 220); });
+    var rt, lastGW = innerWidth;
+    addEventListener("resize", function () {
+      if (Math.abs(innerWidth - lastGW) < 2) return; /* don't reset game on URL-bar resize */
+      lastGW = innerWidth;
+      clearTimeout(rt); rt = setTimeout(size, 220);
+    });
     size();
   })();
 })();
