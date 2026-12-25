@@ -37,9 +37,11 @@ img{max-width:100%;display:block}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
 .glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2rem;backdrop-filter:blur(8px)}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Hidden pre-reveal state only when JS animations are on (no-JS = fully visible) */
+html.js-anim .reveal{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s ease var(--d,0s),transform .95s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .9s ease var(--d,0s);will-change:opacity,transform,filter}
+html.js-anim .reveal.in{opacity:1;transform:none;filter:blur(0)}
+html.js-anim .reveal.anim-done{will-change:auto}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- Intro ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease}
@@ -385,4 +387,84 @@ footer a:hover{color:var(--red)}
   .project-cta{flex-direction:column}
   .project-cta .btn{width:100%}
   .testimonial-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Premium scrolling animations (js/scroll.js) ---------- */
+/* Scroll progress bar */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none;
+  background:linear-gradient(92deg,var(--orange),var(--red));transform-origin:0 50%;transform:scaleX(0)}
+
+/* Big-heading word mask reveal */
+.split-heading .mask-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.split-heading .mask-inner{display:inline-block;transform:translateY(115%) rotate(3deg);opacity:0;
+  transition:transform 1s cubic-bezier(.16,1,.3,1) var(--d,0s),opacity .7s ease var(--d,0s);will-change:transform}
+.split-heading.in .mask-inner{transform:none;opacity:1}
+.split-heading.anim-done .mask-inner{will-change:auto}
+
+/* Section glow orbs (parallax via --oy from JS) */
+.section{position:relative}
+.glow-orb{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(255,59,31,.14),rgba(255,122,26,.05) 45%,transparent 68%);
+  filter:blur(10px);transform:translateY(var(--oy,0px))}
+.glow-orb.orb-r{right:-180px;top:6%}
+.glow-orb.orb-l{left:-200px;top:38%}
+
+/* Hero title parallax (transform set from JS) */
+html.js-anim .hero-title{will-change:transform}
+
+/* Project cards: clip reveal + screenshot parallax/zoom-out */
+html.js-anim .project.reveal{clip-path:inset(7% 4% 7% 4% round 26px);transform:translateY(54px) scale(.985);
+  transition:opacity .9s ease var(--d,0s),transform 1.05s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .9s ease var(--d,0s),clip-path 1.05s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+html.js-anim .project.reveal.in{clip-path:inset(0 0 0 0 round 0);transform:none}
+html.js-anim .project-img img{transform:translateY(var(--py,0px)) scale(1.15);transition:transform 1.15s cubic-bezier(.16,1,.3,1),filter .4s ease}
+html.js-anim .project.reveal:not(.in) .project-img img{transform:translateY(0) scale(1.32)}
+html.js-anim .project-img img.parallax-on{transition:filter .4s ease}
+html.js-anim .project:hover .project-img img{filter:brightness(1.07)}
+
+/* About photo parallax */
+html.js-anim .about-photo img{transform:translateY(var(--py,0px)) scale(1.14);will-change:transform}
+
+/* Services: red line draw + number slide */
+.service{position:relative}
+html.js-anim .service::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(92deg,var(--orange),var(--red));transform:scaleX(0);transform-origin:0 50%;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .15s)}
+html.js-anim .service.in::after{transform:scaleX(1)}
+html.js-anim .service .service-num{display:inline-block;opacity:0;transform:translateX(-16px);
+  transition:opacity .7s ease calc(var(--d,0s) + .1s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .1s)}
+html.js-anim .service.in .service-num{opacity:1;transform:none}
+html.js-anim .service .service-arrow{opacity:0;transition:opacity .6s ease calc(var(--d,0s) + .35s),transform .3s}
+html.js-anim .service.in .service-arrow{opacity:1}
+
+/* Process / pricing cards: subtle lift-in tilt */
+html.js-anim .process-card.reveal,html.js-anim .price-card.reveal{transform:translateY(44px) rotateX(6deg)}
+html.js-anim .process-card.reveal.in,html.js-anim .price-card.reveal.in{transform:none}
+.process-grid,.pricing-grid{perspective:1100px}
+
+/* FAQ rows slide from left */
+html.js-anim .faq.reveal{transform:translateX(-30px)}
+html.js-anim .faq.reveal.in{transform:none}
+
+/* Labels: letter-spacing settle */
+html.js-anim .label.reveal{transform:translateY(14px);letter-spacing:.55em;transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .8s ease var(--d,0s),letter-spacing 1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+html.js-anim .label.reveal.in{letter-spacing:.35em}
+html.js-anim .label.small.reveal{letter-spacing:.35em}
+
+/* Mobile: lighter transforms, less blur (no jank) */
+@media (max-width:860px){
+  html.js-anim .reveal{transform:translateY(22px);filter:blur(4px)}
+  html.js-anim .project.reveal{clip-path:inset(4% 2% 4% 2% round 20px);transform:translateY(34px) scale(.99)}
+  html.js-anim .project.reveal.in{clip-path:inset(0 0 0 0 round 0)}
+  html.js-anim .process-card.reveal,html.js-anim .price-card.reveal{transform:translateY(30px)}
+  .glow-orb{width:340px;height:340px}
+}
+
+/* Reduced motion: everything off, content visible */
+@media (prefers-reduced-motion:reduce){
+  .scroll-progress,.glow-orb{display:none!important}
+  .split-heading .mask-inner{transform:none!important;opacity:1!important;transition:none!important}
+  .project,.project-img img,.about-photo img,.hero-title{transform:none!important;clip-path:none!important;transition:none!important}
+  .service::after{display:none}
+  .service .service-num,.service .service-arrow{opacity:1!important;transform:none!important;transition:none!important}
+  .label.reveal{letter-spacing:.35em!important}
 }

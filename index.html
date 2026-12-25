@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script>/* Scroll animations opt-in before first paint; no-JS / reduced-motion stays fully visible */
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim");</script>
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -265,5 +267,6 @@
 <script src="js/assets.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/scroll.js"></script>
 </body>
 </html>
