@@ -1,10 +1,10 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 3 (2026-12-26): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym; older saved project lists are migrated
-   away, while settings/skills/services/testimonials and inquiries are
-   preserved. Projects added in admin on v3 survive (version matches). */
-window.DATA_VERSION = 3;
+   DATA_VERSION 4 (2026-12-26): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA; older saved project lists are
+   migrated away, while settings/skills/services/testimonials and inquiries
+   are preserved. Projects added in admin on v4 survive (version matches). */
+window.DATA_VERSION = 4;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -64,6 +64,22 @@ window.DEFAULT_DATA = {
       image: "",
       live: "https://powerhouse-gym-website.vercel.app/",
       github: "https://github.com/huzaifajameel3434-debug/powerhouse-gym-website"
+    },
+    {
+      title: "POSTURA",
+      accent: "Store",
+      category: "Development",
+      description: "A premium ergonomic e-commerce store — product catalogue, collections, journal, fit finder, cart and wishlist, with a full admin panel.",
+      caseStudy: {
+        challenge: "An ergonomic comfort brand needed a premium store that feels considered, not a generic shop.",
+        built: "An elegant storefront with collections, 30 live products, a journal, fit finder, wishlist and cart, and a full admin panel to manage products.",
+        result: "Live on Vercel, mobile-friendly and ready to sell."
+      },
+      tags: ["E-commerce", "Admin Panel", "Product Catalogue", "Responsive"],
+      imageKey: "postura",
+      image: "",
+      live: "https://getpostura.vercel.app/",
+      github: ""
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.
