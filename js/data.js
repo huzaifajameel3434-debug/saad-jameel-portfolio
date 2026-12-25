@@ -33,6 +33,11 @@ window.DEFAULT_DATA = {
       accent: "ergonomic store",
       category: "Development",
       description: "A live e-commerce store for ergonomic products — product catalogue, bundles, journal, admin panel and a mobile-first shopping experience.",
+      caseStudy: {
+        challenge: "An ergonomic-products store needed to look premium and trustworthy, with room to manage a growing catalogue without touching code.",
+        built: "Full e-commerce store: product catalogue and bundles, premium product pages, journal, search and wishlist, plus an admin panel for products and orders.",
+        result: "Live store with 30 products published, mobile-first shopping experience and SEO-ready structure."
+      },
       tags: ["E-commerce", "Admin panel", "SEO"],
       imageKey: "postura",
       image: "",
@@ -44,6 +49,11 @@ window.DEFAULT_DATA = {
       accent: "fitness store",
       category: "Development",
       description: "Fitness e-commerce website with product listings, cart and a bold brand look built for supplements and gym gear.",
+      caseStudy: {
+        challenge: "A fitness brand selling supplements and gym gear needed an online store that matched its bold identity and worked smoothly on phones.",
+        built: "E-commerce website with product catalogue, product pages, cart experience and a strong dark brand look.",
+        result: "Live fitness store customers can browse and shop from any device."
+      },
       tags: ["E-commerce", "Responsive", "Branding"],
       imageKey: "brotherz",
       image: "",
@@ -55,6 +65,11 @@ window.DEFAULT_DATA = {
       accent: "website demo",
       category: "Development",
       description: "Demo website for a bakery — menu showcase, warm food-first design and WhatsApp ordering flow. Built as a client demo.",
+      caseStudy: {
+        challenge: "A bakery in Langa needed a simple way for customers to see the menu and order without a complicated checkout.",
+        built: "Warm, food-first demo website with menu showcase and a WhatsApp ordering flow — customers pick items and order in chat.",
+        result: "Demo ready for the owner to review, built around muffins, scones and WhatsApp orders."
+      },
       tags: ["Business website", "Demo", "WhatsApp"],
       imageKey: "soso",
       image: "",
@@ -66,13 +81,21 @@ window.DEFAULT_DATA = {
       accent: "website demo",
       category: "Development",
       description: "Demo website for a cake brand — elegant gallery, flavour showcase and inquiry flow for custom cake orders.",
+      caseStudy: {
+        challenge: "A Dubai cake brand needed an elegant online presence to show custom cakes and turn viewers into enquiries.",
+        built: "Demo website with cake gallery, flavour showcase and a WhatsApp enquiry flow for custom orders.",
+        result: "Demo ready for review, designed to make ordering a custom cake feel easy."
+      },
       tags: ["Business website", "Demo", "Gallery"],
       imageKey: "alenz",
       image: "",
       live: "",
       github: ""
     }
-  ]
+  ],
+  /* Real client testimonials only — add via admin when a client gives a review.
+     Empty by design: the site shows an honest "first reviews coming" state. */
+  testimonials: []
 };
 
 /* Merge stored overrides over defaults (shared by site + admin). */
@@ -85,7 +108,17 @@ window.loadPortfolioData = function () {
       if (saved.settings) Object.assign(data.settings, saved.settings);
       if (Array.isArray(saved.skills) && saved.skills.length) data.skills = saved.skills;
       if (Array.isArray(saved.services) && saved.services.length) data.services = saved.services;
-      if (Array.isArray(saved.projects)) data.projects = saved.projects;
+      if (Array.isArray(saved.projects)) {
+        data.projects = saved.projects;
+        /* Backfill case studies for projects saved before they existed */
+        data.projects.forEach(function (proj) {
+          if (!proj.caseStudy) {
+            var def = window.DEFAULT_DATA.projects.filter(function (d) { return d.title === proj.title; })[0];
+            if (def && def.caseStudy) proj.caseStudy = def.caseStudy;
+          }
+        });
+      }
+      if (Array.isArray(saved.testimonials)) data.testimonials = saved.testimonials;
     }
   } catch (e) { /* corrupted storage -> defaults */ }
   return data;

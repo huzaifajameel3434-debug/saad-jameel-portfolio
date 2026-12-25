@@ -62,13 +62,19 @@
       ? '<a class="btn btn-red" href="' + esc(p.live) + '" target="_blank" rel="noopener">Live Preview ↗</a>'
       : '<a class="btn btn-ghost" href="' + esc(S.whatsapp) + '?text=' + encodeURIComponent("Hi Saad, can I see the " + p.title + " demo?") + '" target="_blank" rel="noopener">Demo on request</a>';
     var gh = p.github ? ' <a class="btn btn-ghost" href="' + esc(p.github) + '" target="_blank" rel="noopener">GitHub</a>' : "";
+    var cs = p.caseStudy ? '<button class="case-toggle" type="button" aria-expanded="false">Read case study <span aria-hidden="true">+</span></button>' +
+      '<div class="case-study" hidden>' +
+      "<h4>The challenge</h4><p>" + esc(p.caseStudy.challenge) + "</p>" +
+      "<h4>What I built</h4><p>" + esc(p.caseStudy.built) + "</p>" +
+      "<h4>Result</h4><p>" + esc(p.caseStudy.result) + "</p></div>" : "";
     return '<article class="project reveal in" data-cat="' + esc(p.category) + '">' +
       '<div class="project-img"><img src="' + img + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy"></div>' +
       "<div><p class=\"project-cat\">" + esc(p.category) + "</p>" +
       "<h3>" + esc(p.title) + (p.accent ? " <em>" + esc(p.accent) + "</em>" : "") + "</h3>" +
       "<p>" + esc(p.description) + "</p>" +
       '<div class="tags">' + (p.tags || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
-      btn + gh + "</div></article>";
+      cs +
+      '<div class="project-cta">' + btn + gh + "</div></div></article>";
   }
   function renderProjects(filter) {
     var list = data.projects.filter(function (p) { return filter === "All" || p.category === filter; });
@@ -76,6 +82,14 @@
     $("#projectEmpty").hidden = list.length > 0;
   }
   renderProjects("All");
+  $("#projectList").addEventListener("click", function (e) {
+    var t = e.target.closest(".case-toggle");
+    if (!t) return;
+    var box = t.nextElementSibling, open = box.hidden;
+    box.hidden = !open;
+    t.setAttribute("aria-expanded", open);
+    t.innerHTML = open ? 'Hide case study <span aria-hidden="true">−</span>' : 'Read case study <span aria-hidden="true">+</span>';
+  });
   $$(".chip[data-filter]").forEach(function (chip) {
     chip.addEventListener("click", function () {
       $$(".chip[data-filter]").forEach(function (c) { c.classList.remove("active"); c.setAttribute("aria-selected", "false"); });
@@ -97,7 +111,7 @@
   $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   addEventListener("resize", function () { if (innerWidth > 860) setMenu(false); });
-  var sections = ["home", "about", "services", "projects", "play", "contact"];
+  var sections = ["home", "demo", "about", "services", "projects", "faq", "play", "contact"];
   window.addEventListener("scroll", function () {
     var current = "home";
     sections.forEach(function (id) {
@@ -253,6 +267,67 @@
     })();
   })();
 
+
+  /* ---------- Testimonials (real only, empty by default) ---------- */
+  (function testimonials() {
+    var list = (data.testimonials || []).filter(function (t) { return t && t.quote && t.name; });
+    var box = $("#testimonialList");
+    if (!list.length) {
+      box.innerHTML = '<div class="glass testimonial-empty reveal in">' +
+        "<h3>New portfolio — first client reviews coming soon.</h3>" +
+        "<p>No fake reviews here. Be the first to work with me: start with a free demo and judge the work yourself.</p>" +
+        '<a class="btn btn-red" href="#demo">Get my free demo</a></div>';
+      return;
+    }
+    box.innerHTML = '<div class="testimonial-grid">' + list.map(function (t) {
+      var stars = "";
+      var rating = Math.max(0, Math.min(5, Math.round(+t.rating || 5)));
+      for (var i = 0; i < 5; i++) stars += i < rating ? "★" : "☆";
+      return '<figure class="glass testimonial reveal in"><div class="stars" aria-label="' + rating + ' out of 5 stars">' + stars + "</div>" +
+        "<blockquote>“" + esc(t.quote) + "”</blockquote>" +
+        "<figcaption><strong>" + esc(t.name) + "</strong>" + (t.business ? "<span>" + esc(t.business) + "</span>" : "") + "</figcaption></figure>";
+    }).join("") + "</div>";
+  })();
+
+  /* ---------- FAQ accordion ---------- */
+  $$(".faq-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var box = head.parentElement, body = $(".faq-body", box), open = box.classList.toggle("open");
+      head.setAttribute("aria-expanded", open);
+      body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+    });
+  });
+
+  /* ---------- Intro video (lazy: video.js loads on first play) ---------- */
+  (function introVideo() {
+    var video = $("#introVideo"), playBtn = $("#videoPlay");
+    if (!video || !playBtn) return;
+    video.poster = window.ASSETS.photo;
+    var loading = false;
+    playBtn.addEventListener("click", function () {
+      if (loading) return;
+      function start() {
+        if (!video.src && window.PORTFOLIO_VIDEO) video.src = window.PORTFOLIO_VIDEO;
+        video.controls = true;
+        playBtn.hidden = true;
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function () { playBtn.hidden = false; });
+      }
+      if (window.PORTFOLIO_VIDEO) { start(); return; }
+      loading = true;
+      playBtn.querySelector("span:last-child").textContent = "Loading…";
+      var sc = document.createElement("script");
+      sc.src = "js/video.js";
+      sc.onload = function () { loading = false; start(); };
+      sc.onerror = function () {
+        loading = false;
+        playBtn.querySelector("span:last-child").textContent = "Video couldn't load — tap to retry";
+      };
+      document.body.appendChild(sc);
+    });
+    video.addEventListener("ended", function () { video.controls = false; playBtn.hidden = false; });
+  })();
+
   /* ---------- Copy email ---------- */
   $("#copyEmail").addEventListener("click", function () {
     var btn = this;
@@ -261,23 +336,98 @@
     else done();
   });
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Forms: real email backend (FormSubmit) + local backup ---------- */
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + S.email;
+  function saveInquiry(entry) {
+    try {
+      var list = JSON.parse(localStorage.getItem("portfolioInquiries") || "[]");
+      list.unshift(entry);
+      localStorage.setItem("portfolioInquiries", JSON.stringify(list));
+    } catch (ex) {}
+  }
+  function sendInquiry(payload) {
+    return fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        var ok = res.ok && (body.success === true || body.success === "true");
+        if (!ok) throw new Error("form backend rejected");
+        return body;
+      });
+    });
+  }
+  function setBusy(btn, busy, label) {
+    btn.disabled = busy;
+    btn.textContent = busy ? "Sending…" : label;
+  }
+
+  /* Free demo form */
+  (function demoForm() {
+    var f = $("#demoForm");
+    if (!f) return;
+    var waBtn = $("#demoWhatsApp");
+    function waLink() {
+      var business = f.business.value.trim(), type = f.type.value, msg = f.message.value.trim();
+      var text = "Hi Saad, I want a free website demo for my business" +
+        (business ? " (" + business + ")" : "") + ". Website type: " + type + "." +
+        (msg ? " " + msg : "");
+      waBtn.href = S.whatsapp + "?text=" + encodeURIComponent(text);
+    }
+    ["input", "change"].forEach(function (ev) { f.addEventListener(ev, waLink); });
+    waLink();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var business = f.business.value.trim(), whatsapp = f.whatsapp.value.trim(),
+          type = f.type.value, msg = f.message.value.trim();
+      var err = $("#demoError"), ok = $("#demoOk"), fallback = $("#demoFallback"), btn = $("#demoSubmit");
+      ok.hidden = true; fallback.hidden = true;
+      if (!business || whatsapp.replace(/\D/g, "").length < 7) {
+        err.textContent = "Please add your business name and a valid WhatsApp number.";
+        return;
+      }
+      err.textContent = "";
+      saveInquiry({ name: business, email: "", whatsapp: whatsapp, type: type,
+        message: "FREE DEMO request — " + type + (msg ? ": " + msg : ""), date: new Date().toISOString() });
+      setBusy(btn, true, "Build my free demo");
+      sendInquiry({
+        name: business, whatsapp: whatsapp, website_type: type,
+        message: msg || "(no extra message)",
+        _subject: "FREE DEMO request — " + business,
+        _template: "table", _captcha: "false"
+      }).then(function () {
+        f.reset(); waLink(); ok.hidden = false;
+      }).catch(function () {
+        fallback.hidden = false;
+        err.textContent = "Sending failed — your details are saved on this device, but please also tap WhatsApp below so I get it instantly.";
+      }).finally(function () { setBusy(btn, false, "Build my free demo"); });
+    });
+  })();
+
+  /* Contact form */
   $("#contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
-    var err = $("#formError");
+    var err = $("#formError"), ok = $("#formOk"), fallback = $("#formFallback"), btn = $("#contactSubmit");
+    ok.hidden = true; fallback.hidden = true;
     if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       err.textContent = "Please fill your name, a valid email and a message.";
       return;
     }
     err.textContent = "";
-    try {
-      var list = JSON.parse(localStorage.getItem("portfolioInquiries") || "[]");
-      list.unshift({ name: name, email: email, message: msg, date: new Date().toISOString() });
-      localStorage.setItem("portfolioInquiries", JSON.stringify(list));
-    } catch (ex) {}
-    f.reset();
-    $("#formOk").hidden = false;
+    saveInquiry({ name: name, email: email, message: msg, date: new Date().toISOString() });
+    setBusy(btn, true, "Send message");
+    sendInquiry({
+      name: name, email: email, message: msg,
+      _subject: "New portfolio inquiry — Saad Jameel Portfolio",
+      _template: "table", _captcha: "false"
+    }).then(function () {
+      f.reset(); ok.hidden = false;
+    }).catch(function () {
+      fallback.hidden = false;
+      err.textContent = "Sending failed — please use WhatsApp or email below so your message reaches me.";
+    }).finally(function () { setBusy(btn, false, "Send message"); });
   });
 
   /* ---------- Breakout game ---------- */

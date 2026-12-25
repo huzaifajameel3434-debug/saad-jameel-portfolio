@@ -10,19 +10,35 @@ No build step. Pure HTML / CSS / vanilla JavaScript, deployable as-is on Vercel.
 
 - **Intro loader** — glowing dot → `SAAD` assembles → morphs into `PORTFOLIO` (once per session, tap to skip, reduced-motion aware)
 - **Particle portrait** — Saad's photo rendered as canvas particles; scatter with the mouse, disperse on scroll
-- **About + Download CV** — real framed photo, bio, and his actual resume PDF
+- **Free Demo First** — request form (business, WhatsApp, website type) + instant WhatsApp button with prefilled details; pay only after approving the demo
+- **About + intro video + Download CV** — real framed photo, 28-second intro video (lazy-loaded), bio, and his actual resume PDF
 - **The Stack** — scrolling skill marquee
 - **What I Can Do** — numbered expandable services
-- **Featured Work** — filterable (Development / Marketing / SEO) editorial project cards with real screenshots and live previews
+- **How It Works** — 4-step process with honest timelines (business 3–7 days, e-commerce 7–14 days after approval)
+- **Featured Work** — filterable (Development / Marketing / SEO) editorial project cards with real screenshots, live previews and expandable case studies (challenge / what I built / result)
+- **Pricing + FAQ** — "starting from" prices ($80 business/redesign/AI-assisted, $90 e-commerce) and an accessible FAQ accordion
+- **Client Words** — testimonials driven by data; empty by default with an honest "first reviews coming" state (no fake reviews)
 - **Break It If You Can** — playable canvas breakout; dot-matrix blocks spell `WEBSITES THAT SHIP` (mouse / touch / arrow keys, auto-play demo)
 - **Contact finale** — copy-email, working inquiry form, WhatsApp float button
-- **Admin panel** (`/admin`) — edit projects, skills, site text and social links; view contact inquiries; export/import JSON
+- **Admin panel** (`/admin`) — edit projects (incl. case studies), skills, testimonials, site text and social links; view contact inquiries; export/import JSON
+
+## Email inquiries (FormSubmit) — one-time activation
+
+Both the **free-demo form** and the **contact form** POST to the FormSubmit AJAX endpoint
+for `saadjameel2208@gmail.com`, so every inquiry arrives by email. No API keys in code.
+
+> ⚠️ **First submission only:** FormSubmit sends an **activation email** to
+> saadjameel2208@gmail.com. Saad must click **Activate** in that email once.
+> After that, every form submission is delivered to the inbox automatically.
+
+If sending ever fails, the form shows an honest error with WhatsApp/email fallback buttons
+(it never fakes success), and a local backup of each inquiry is kept in
+`localStorage 'portfolioInquiries'` so the admin panel can list them on that browser.
 
 ## Admin note
 
 Edits save in this browser (localStorage). For multi-device admin, connect a database later.
-The contact form stores inquiries in the visitor's browser and also offers a direct email link —
-connect a form backend (e.g. Formspree) or database when ready for production inquiries.
+Testimonials are managed in the admin panel — only add reviews a real client actually gave.
 
 ## Project structure
 
@@ -32,8 +48,9 @@ admin.html        Owner admin panel
 css/styles.css    All styles
 js/data.js        Default projects / skills / settings (+ localStorage merge)
 js/assets.js      Embedded photo, project screenshots and CV (base64 data URIs)
-js/app.js         Site logic: intro, particles, game, filters, form
-js/admin.js       Admin logic
+js/app.js         Site logic: intro, particles, game, filters, forms, FAQ, video
+js/video.js       Intro video data URI (480p) — loaded lazily on first play click
+js/admin.js       Admin logic (projects, skills, testimonials, settings, inquiries)
 vercel.json       Clean URLs + cache/security headers
 ```
 

@@ -30,6 +30,9 @@
         "</div>" +
         '<label>Image URL (leave empty to keep current screenshot)<input class="p-image" value="' + esc(p.image) + '" placeholder="https://…/image.jpg"></label>' +
         '<label>Description<textarea class="p-desc" rows="2">' + esc(p.description) + "</textarea></label>" +
+        '<label>Case study — the challenge<textarea class="p-case-challenge" rows="2">' + esc(p.caseStudy && p.caseStudy.challenge) + "</textarea></label>" +
+        '<label>Case study — what I built<textarea class="p-case-built" rows="2">' + esc(p.caseStudy && p.caseStudy.built) + "</textarea></label>" +
+        '<label>Case study — result<textarea class="p-case-result" rows="2">' + esc(p.caseStudy && p.caseStudy.result) + "</textarea></label>" +
         "</div>";
     }).join("") || "<p style='color:var(--muted)'>No projects yet.</p>";
 
@@ -53,12 +56,14 @@
       p.github = $(".p-github", item).value.trim();
       p.image = $(".p-image", item).value.trim();
       p.description = $(".p-desc", item).value.trim();
+      var cc = $(".p-case-challenge", item).value.trim(), cb = $(".p-case-built", item).value.trim(), cr = $(".p-case-result", item).value.trim();
+      p.caseStudy = (cc || cb || cr) ? { challenge: cc, built: cb, result: cr } : null;
     });
   }
   renderProjects();
   $("#addProject").addEventListener("click", function () {
     collectProjects();
-    data.projects.push({ title: "New Project", accent: "", category: "Development", description: "", tags: [], imageKey: "", image: "", live: "", github: "" });
+    data.projects.push({ title: "New Project", accent: "", category: "Development", description: "", tags: [], imageKey: "", image: "", live: "", github: "", caseStudy: null });
     renderProjects();
   });
   $("#saveProjects").addEventListener("click", function () { collectProjects(); persist($("#savedProjects")); });
@@ -78,12 +83,57 @@
     persist($("#savedSettings"));
   });
 
+
+  /* ---------- Testimonials ---------- */
+  if (!Array.isArray(data.testimonials)) data.testimonials = [];
+  function renderTestimonials() {
+    $("#testimonialEditors").innerHTML = data.testimonials.map(function (t, i) {
+      var ratings = [5, 4, 3, 2, 1].map(function (r) {
+        return '<option value="' + r + '"' + (+t.rating === r ? " selected" : "") + ">" + r + " star" + (r > 1 ? "s" : "") + "</option>";
+      }).join("");
+      return '<div class="item" data-i="' + i + '">' +
+        '<div class="item-head"><strong>' + esc(t.name || "New testimonial") + '</strong>' +
+        '<button class="danger del-testimonial" type="button">Delete</button></div>' +
+        '<div class="grid2">' +
+        '<label>Client name<input class="t-name" value="' + esc(t.name) + '"></label>' +
+        '<label>Business<input class="t-business" value="' + esc(t.business) + '"></label>' +
+        '<label>Rating<select class="t-rating">' + ratings + "</select></label>" +
+        "</div>" +
+        '<label>Quote (exact words from the client)<textarea class="t-quote" rows="3">' + esc(t.quote) + "</textarea></label>" +
+        "</div>";
+    }).join("") || "<p style='color:var(--muted)'>No testimonials yet — site shows the honest empty state.</p>";
+    $$(".del-testimonial").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        collectTestimonials();
+        data.testimonials.splice(+btn.closest(".item").dataset.i, 1);
+        renderTestimonials();
+      });
+    });
+  }
+  function collectTestimonials() {
+    $$("#testimonialEditors .item").forEach(function (item) {
+      var t = data.testimonials[+item.dataset.i];
+      if (!t) return;
+      t.name = $(".t-name", item).value.trim();
+      t.business = $(".t-business", item).value.trim();
+      t.rating = +$(".t-rating", item).value;
+      t.quote = $(".t-quote", item).value.trim();
+    });
+  }
+  renderTestimonials();
+  $("#addTestimonial").addEventListener("click", function () {
+    collectTestimonials();
+    data.testimonials.push({ name: "", business: "", quote: "", rating: 5 });
+    renderTestimonials();
+  });
+  $("#saveTestimonials").addEventListener("click", function () { collectTestimonials(); persist($("#savedTestimonials")); });
+
   /* ---------- Inquiries ---------- */
   function renderInquiries() {
     var list = [];
     try { list = JSON.parse(localStorage.getItem("portfolioInquiries") || "[]"); } catch (e) {}
     $("#inquiryList").innerHTML = list.length ? list.map(function (q, i) {
-      return '<div class="item"><div class="item-head"><strong>' + esc(q.name) + " · " + esc(q.email) + "</strong>" +
+      return '<div class="item"><div class="item-head"><strong>' + esc(q.name) + " · " + esc(q.email || q.whatsapp || "") + "</strong>" +
         '<button class="danger del-inquiry" data-i="' + i + '" type="button">Delete</button></div>' +
         "<p style='color:var(--muted)'>" + esc(q.message) + "</p>" +
         "<p style='color:#666;font-size:.8rem;margin-top:.5rem'>" + esc(new Date(q.date).toLocaleString()) + "</p></div>";
@@ -100,7 +150,7 @@
 
   /* ---------- Backup ---------- */
   $("#exportBtn").addEventListener("click", function () {
-    collectProjects();
+    collectProjects(); collectTestimonials();
     var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

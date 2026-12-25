@@ -52,7 +52,8 @@
 <main class="admin">
   <p class="label">OWNER ADMIN</p>
   <h1 class="chrome">Admin Panel</h1>
-  <p class="note">Edits save in this browser (localStorage). For multi-device admin, connect a database later. This page has no login — anyone who opens it on this device can edit the local copy, so don't share admin edits as a public feature.</p>
+  <p class="note">Edits save in this browser (localStorage). For multi-device admin, connect a database later. This page has no login — anyone who opens it on this device can edit the local copy, so don't share admin edits as a public feature.<br><br>
+  <strong>📧 Email inquiries:</strong> the contact + free-demo forms email you via FormSubmit. The <strong>first</strong> submission sends an activation email to saadjameel2208@gmail.com — click <strong>Activate</strong> in that email once, after that every inquiry arrives in your inbox automatically.</p>
 
   <section class="card">
     <h2>Projects</h2>
@@ -97,7 +98,19 @@
   </section>
 
   <section class="card">
+    <h2>Testimonials (real client reviews only)</h2>
+    <p style="color:var(--muted);margin-bottom:1.1rem;font-size:.92rem">Only add reviews a real client actually gave you. While this list is empty, the site honestly shows "first client reviews coming soon".</p>
+    <div id="testimonialEditors"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="addTestimonial" type="button">+ Add testimonial</button>
+      <button class="btn btn-red" id="saveTestimonials" type="button">Save testimonials</button>
+      <span class="saved" id="savedTestimonials"></span>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>Contact inquiries</h2>
+    <p style="color:var(--muted);margin-bottom:1.1rem;font-size:.92rem">Local backup of inquiries sent from this browser. Real inquiries also arrive by email (see activation note above).</p>
     <div id="inquiryList"></div>
   </section>
 

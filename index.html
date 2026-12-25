@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Saad Jameel — Web Developer | Portfolio</title>
-<meta name="description" content="Saad Jameel is a freelance web developer in Pakistan building business, e-commerce and custom websites with HTML, CSS, JavaScript, React and AI-assisted development.">
+<meta name="description" content="Saad Jameel is a freelance web developer in Pakistan building business, e-commerce and custom websites. Free homepage demo first — pay only if you love it.">
 <meta name="author" content="Saad Jameel">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
@@ -36,9 +36,11 @@
   </button>
   <nav class="nav-links" id="navLinks" aria-label="Main">
     <a href="#home" class="active">HOME</a>
+    <a href="#demo">FREE DEMO</a>
     <a href="#about">ABOUT</a>
     <a href="#services">SERVICES</a>
     <a href="#projects">PROJECTS</a>
+    <a href="#faq">FAQ</a>
     <a href="#play">PLAY</a>
     <a href="#contact">CONTACT</a>
   </nav>
@@ -56,10 +58,47 @@
     <p class="hero-sub reveal" id="heroSub">I build fast, modern websites for businesses — business sites, e-commerce stores and custom web experiences that turn visitors into customers.</p>
     <div class="hero-cta reveal">
       <a class="btn btn-red" href="#projects">View Projects</a>
-      <a class="btn btn-ghost" href="#contact">Hire Me</a>
+      <a class="btn btn-ghost" href="#demo">Get Free Demo</a>
     </div>
     <div class="socials reveal" id="socials" aria-label="Social links"></div>
     <a class="scroll-cue" href="#about" aria-label="Scroll to about">↓</a>
+  </section>
+
+  <!-- Free demo first -->
+  <section class="section demo" id="demo">
+    <p class="label reveal">FREE DEMO FIRST</p>
+    <h2 class="giant chrome reveal">FREE DEMO FIRST.<br><span class="demo-accent">PAY ONLY IF YOU LOVE IT.</span></h2>
+    <div class="demo-grid">
+      <div class="reveal">
+        <p class="demo-lead">No payment, no risk. Tell me about your business and I will build a <strong>free homepage demo</strong> for it. You see exactly how your website will look — if you love it, we build the full website. If not, you pay nothing.</p>
+        <ol class="demo-steps">
+          <li><strong>1.</strong><span>Tell me about your business (2 minutes, form or WhatsApp)</span></li>
+          <li><strong>2.</strong><span>I build your free homepage demo</span></li>
+          <li><strong>3.</strong><span>You approve it — only then we build the full website</span></li>
+        </ol>
+        <p class="demo-note">Typical timeline after approval: business site 3–7 days · e-commerce store 7–14 days.</p>
+      </div>
+      <form class="glass reveal" id="demoForm" novalidate>
+        <h3>Request my free demo</h3>
+        <label>Business name<input name="business" required autocomplete="organization" placeholder="e.g. Ahmed Bakery"></label>
+        <label>WhatsApp number<input name="whatsapp" required autocomplete="tel" inputmode="tel" placeholder="+92 3xx xxxxxxx"></label>
+        <label>Website type
+          <select name="type" required>
+            <option value="Business website">Business website</option>
+            <option value="E-commerce store">E-commerce store</option>
+            <option value="Website redesign">Website redesign</option>
+            <option value="Landing page">Landing page</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Message <span class="optional">(optional)</span><textarea name="message" rows="3" placeholder="What does your business sell? Any colours or style you like?"></textarea></label>
+        <p class="form-error" id="demoError" role="alert"></p>
+        <button class="btn btn-red form-submit" type="submit" id="demoSubmit">Build my free demo</button>
+        <a class="btn btn-ghost form-submit wa-alt" id="demoWhatsApp" href="https://wa.me/923277377973?text=Hi%20Saad%2C%20I%20want%20a%20free%20website%20demo%20for%20my%20business." target="_blank" rel="noopener">Or send instantly on WhatsApp</a>
+        <p class="form-ok" id="demoOk" hidden>Request sent! I'll reply on WhatsApp with next steps. Want it faster? Use the WhatsApp button above.</p>
+        <p class="form-fallback" id="demoFallback" hidden>Couldn't send just now — please use the WhatsApp button above, or email <a href="mailto:saadjameel2208@gmail.com">saadjameel2208@gmail.com</a>.</p>
+      </form>
+    </div>
   </section>
 
   <!-- About -->
@@ -84,6 +123,17 @@
       </div>
     </div>
 
+    <div class="video-block reveal">
+      <div class="video-shell">
+        <video id="introVideo" preload="none" playsinline aria-label="Saad Jameel intro video"></video>
+        <button class="video-play" id="videoPlay" type="button" aria-label="Play Saad's intro video">
+          <span class="video-play-icon" aria-hidden="true">▶</span>
+          <span>Watch intro</span>
+        </button>
+      </div>
+      <p class="video-caption">Meet Saad — 28 seconds</p>
+    </div>
+
     <h3 class="stack-title reveal">THE STACK</h3>
     <div class="marquee-wrap" id="stackMarquee" aria-label="Skills"></div>
   </section>
@@ -93,6 +143,19 @@
     <p class="label reveal">SERVICES</p>
     <h2 class="giant chrome right reveal">WHAT I<br>CAN DO</h2>
     <div class="services" id="serviceList"></div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <p class="label reveal">PROCESS</p>
+    <h2 class="giant chrome reveal">HOW IT<br>WORKS</h2>
+    <div class="process-grid">
+      <article class="process-card glass reveal"><span class="process-num">01</span><h3>Tell me about your business</h3><p>WhatsApp or the form above — 5 minutes is enough. What you sell, who your customers are, any style you like.</p></article>
+      <article class="process-card glass reveal"><span class="process-num">02</span><h3>Free demo first</h3><p>See your homepage demo before paying anything. This is where you decide if my work is right for you.</p></article>
+      <article class="process-card glass reveal"><span class="process-num">03</span><h3>Build &amp; refine</h3><p>I build the full website with your feedback at every step — pages, products, colours and content.</p></article>
+      <article class="process-card glass reveal"><span class="process-num">04</span><h3>Launch &amp; support</h3><p>Your website goes live and I help you after launch with updates and questions.</p></article>
+    </div>
+    <p class="process-note reveal">Typical timeline after you approve the demo: business website <strong>3–7 days</strong> · e-commerce store <strong>7–14 days</strong>.</p>
   </section>
 
   <!-- Projects -->
@@ -107,6 +170,38 @@
     </div>
     <div id="projectList"></div>
     <p class="empty-note" id="projectEmpty" hidden>No projects in this category yet — check Development, or ask me on WhatsApp.</p>
+  </section>
+
+  <!-- Pricing + FAQ -->
+  <section class="section" id="faq">
+    <p class="label reveal">PRICING &amp; FAQ</p>
+    <h2 class="giant chrome right reveal">HONEST<br>PRICES</h2>
+    <div class="pricing-grid">
+      <article class="price-card glass reveal"><h3>Business Website</h3><p class="price">from <strong>$80</strong></p><p>Services, gallery, contact and WhatsApp built in. Mobile-first and fast.</p><a class="btn btn-ghost" href="#demo">Start with free demo</a></article>
+      <article class="price-card glass reveal"><h3>E-commerce Store</h3><p class="price">from <strong>$90</strong></p><p>Product pages, cart and checkout flow, designed to make buying easy.</p><a class="btn btn-ghost" href="#demo">Start with free demo</a></article>
+      <article class="price-card glass reveal"><h3>Website Redesign</h3><p class="price">from <strong>$80</strong></p><p>Your old website rebuilt modern — better design, faster, mobile-first.</p><a class="btn btn-ghost" href="#demo">Start with free demo</a></article>
+      <article class="price-card glass reveal"><h3>AI-Assisted Website</h3><p class="price">from <strong>$80</strong></p><p>Custom features and animations, built faster with an AI-assisted workflow.</p><a class="btn btn-ghost" href="#demo">Start with free demo</a></article>
+    </div>
+    <p class="pricing-note reveal">Final price depends on pages and features — confirmed before work starts. <strong>Free demo first: no payment until you approve the demo.</strong></p>
+
+    <h3 class="faq-title reveal">Frequently asked questions</h3>
+    <div class="faq-list" id="faqList">
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">How much does a website cost?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Business websites start from $80 and e-commerce stores from $90. The final price depends on pages and features, and I confirm it with you before any work starts — no surprises.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">How long does it take?<span aria-hidden="true">+</span></button><div class="faq-body"><p>After you approve the free demo, a typical business website takes 3–7 days and an e-commerce store 7–14 days, depending on content and features.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Do I pay before seeing anything?<span aria-hidden="true">+</span></button><div class="faq-body"><p>No. I build a free homepage demo first. You only pay when you have seen the demo and approved moving ahead with the full website.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">What do you need from me?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Your business name, what you sell, logo and photos if you have them, and any colours or websites you like. No logo or photos yet? We can start simple and improve.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Do you work with clients outside Pakistan?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes — I work remotely with clients worldwide. WhatsApp and email keep everything simple across time zones.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Will my website work on mobile?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes. Every website is mobile-first, because most customers will open it on their phone. It is tested at phone, tablet and desktop sizes.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Can you redesign my existing website?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes — redesigns start from $80. Send me your current website link and I will show you a free demo of the new look first.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">What payment methods do you accept?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Payment details are confirmed with Saad directly before work starts, so we use the method that works best for your country.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="reviews">
+    <p class="label reveal">TESTIMONIALS</p>
+    <h2 class="giant chrome reveal">CLIENT<br>WORDS</h2>
+    <div id="testimonialList"></div>
   </section>
 
   <!-- Play -->
@@ -141,8 +236,9 @@
         <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
         <label>Message<textarea name="message" rows="4" required placeholder="Tell me about your project…"></textarea></label>
         <p class="form-error" id="formError" role="alert"></p>
-        <button class="btn btn-red" type="submit">Send message</button>
+        <button class="btn btn-red form-submit" type="submit" id="contactSubmit">Send message</button>
         <p class="form-ok" id="formOk" hidden>Message sent! I'll get back to you soon. Prefer email? <a href="mailto:saadjameel2208@gmail.com">saadjameel2208@gmail.com</a></p>
+        <p class="form-fallback" id="formFallback" hidden>Couldn't send just now — please <a href="https://wa.me/923277377973" target="_blank" rel="noopener">message me on WhatsApp</a> or email <a href="mailto:saadjameel2208@gmail.com">saadjameel2208@gmail.com</a>.</p>
       </form>
       <aside class="glass reveal">
         <ul class="facts">
