@@ -1,9 +1,10 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 2 (2026-12-26): projects reset to only the ones Saad gives —
-   ÉCORCE is the sole project; older saved project lists are migrated away,
-   while settings/skills/services/testimonials and inquiries are preserved. */
-window.DATA_VERSION = 2;
+   DATA_VERSION 3 (2026-12-26): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym; older saved project lists are migrated
+   away, while settings/skills/services/testimonials and inquiries are
+   preserved. Projects added in admin on v3 survive (version matches). */
+window.DATA_VERSION = 3;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -47,6 +48,22 @@ window.DEFAULT_DATA = {
       image: "",
       live: "https://ecorce-perfume-website.vercel.app",
       github: "https://github.com/huzaifajameel3434-debug/ecorce-perfume-website"
+    },
+    {
+      title: "PowerHouse",
+      accent: "Gym",
+      category: "Development",
+      description: "A cinematic gym website — dark hero with giant POWER letters and a red neon circle, programs, membership plans, trainers, facilities, reviews and WhatsApp contact.",
+      caseStudy: {
+        challenge: "A normal gym needed a website that feels powerful, not a plain template.",
+        built: "A cinematic dark hero with scroll chapters, plus complete normal-gym sections: programs, monthly, quarterly and yearly plans, trainers, facilities, reviews, a join form and WhatsApp contact.",
+        result: "Live on Vercel and mobile-friendly — members can explore plans and join in a few taps."
+      },
+      tags: ["Gym Website", "Membership Plans", "Animation", "WhatsApp Booking"],
+      imageKey: "powerhouse",
+      image: "",
+      live: "https://powerhouse-gym-website.vercel.app/",
+      github: "https://github.com/huzaifajameel3434-debug/powerhouse-gym-website"
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.

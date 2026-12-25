@@ -15,7 +15,7 @@ No build step. Pure HTML / CSS / vanilla JavaScript, deployable as-is on Vercel.
 - **The Stack** — scrolling skill marquee
 - **What I Can Do** — numbered expandable services
 - **How It Works** — 4-step process with honest timelines (business 3–7 days, e-commerce 7–14 days after approval)
-- **Featured Work** — filterable (Development / Marketing / SEO) editorial project cards with real screenshots, live previews and expandable case studies (challenge / what I built / result). Only projects Saad gives are listed — currently ÉCORCE Parfums, a luxury perfume e-commerce experience (https://ecorce-perfume-website.vercel.app)
+- **Featured Work** — filterable (Development / Marketing / SEO) editorial project cards with real screenshots, live previews and expandable case studies (challenge / what I built / result). Only projects Saad gives are listed — currently ÉCORCE Parfums, a luxury perfume e-commerce experience (https://ecorce-perfume-website.vercel.app), and PowerHouse Gym, a cinematic gym website with programs and membership plans (https://powerhouse-gym-website.vercel.app/)
 - **Pricing + FAQ** — "starting from" prices ($80 business/redesign/AI-assisted, $90 e-commerce) and an accessible FAQ accordion
 - **Client Words** — testimonials driven by data; empty by default with an honest "first reviews coming" state (no fake reviews)
 - **Break It If You Can** — playable canvas breakout; dot-matrix blocks spell `WEBSITES THAT SHIP` (mouse / touch / arrow keys, auto-play demo)
