@@ -1,0 +1,385 @@
+/* Saad Jameel portfolio — vanilla JS. */
+(function () {
+  "use strict";
+  var data = window.loadPortfolioData();
+  var S = data.settings;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------- Fill content from data ---------- */
+  $("#heroRole").textContent = S.heroRole;
+  $("#heroSub").textContent = S.heroSub;
+  $("#aboutText").textContent = S.aboutText;
+  $("#aboutText2").textContent = S.aboutText2;
+  $("#contactText").textContent = S.contactText;
+  $("#aboutImg").src = window.ASSETS.photo;
+  var cv = $("#cvBtn");
+  cv.href = window.ASSETS.cv;
+
+  var socialLinks = [
+    ["Fiverr", S.fiverr], ["Instagram", S.instagram], ["WhatsApp", S.whatsapp],
+    ["LinkedIn", S.linkedin], ["GitHub", S.github], ["Email", "mailto:" + S.email]
+  ].filter(function (l) { return l[1]; });
+  ["#socials", "#socials2"].forEach(function (sel) {
+    $(sel).innerHTML = socialLinks.map(function (l) {
+      var ext = l[1].indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "";
+      return '<a href="' + esc(l[1]) + '"' + ext + ">" + esc(l[0]) + "</a>";
+    }).join("");
+  });
+
+  /* Stack marquee: 3 rows, alternating direction, duplicated for loop */
+  (function () {
+    var rows = [[], [], []];
+    data.skills.forEach(function (s, i) { rows[i % 3].push(s); });
+    $("#stackMarquee").innerHTML = rows.map(function (row, r) {
+      var items = row.concat(row, row, row).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+      return '<div class="marquee' + (r === 1 ? " rev" : "") + '">' + items + "</div>";
+    }).join("");
+  })();
+
+  /* Services */
+  $("#serviceList").innerHTML = data.services.map(function (s, i) {
+    return '<div class="service reveal"><button class="service-head" aria-expanded="false">' +
+      '<span class="service-num">0' + (i + 1) + '</span>' +
+      '<span class="service-title">' + esc(s.title) + "</span>" +
+      '<span class="service-arrow" aria-hidden="true">↗</span></button>' +
+      '<div class="service-body"><p>' + esc(s.text) + "</p></div></div>";
+  }).join("");
+  $$(".service-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var box = head.parentElement, body = $(".service-body", box), open = box.classList.toggle("open");
+      head.setAttribute("aria-expanded", open);
+      body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+    });
+  });
+
+  /* Projects + filtering */
+  function projectCard(p) {
+    var img = p.image || window.ASSETS[p.imageKey] || "";
+    var btn = p.live
+      ? '<a class="btn btn-red" href="' + esc(p.live) + '" target="_blank" rel="noopener">Live Preview ↗</a>'
+      : '<a class="btn btn-ghost" href="' + esc(S.whatsapp) + '?text=' + encodeURIComponent("Hi Saad, can I see the " + p.title + " demo?") + '" target="_blank" rel="noopener">Demo on request</a>';
+    var gh = p.github ? ' <a class="btn btn-ghost" href="' + esc(p.github) + '" target="_blank" rel="noopener">GitHub</a>' : "";
+    return '<article class="project reveal in" data-cat="' + esc(p.category) + '">' +
+      '<div class="project-img"><img src="' + img + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy"></div>' +
+      "<div><p class=\"project-cat\">" + esc(p.category) + "</p>" +
+      "<h3>" + esc(p.title) + (p.accent ? " <em>" + esc(p.accent) + "</em>" : "") + "</h3>" +
+      "<p>" + esc(p.description) + "</p>" +
+      '<div class="tags">' + (p.tags || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
+      btn + gh + "</div></article>";
+  }
+  function renderProjects(filter) {
+    var list = data.projects.filter(function (p) { return filter === "All" || p.category === filter; });
+    $("#projectList").innerHTML = list.map(projectCard).join("");
+    $("#projectEmpty").hidden = list.length > 0;
+  }
+  renderProjects("All");
+  $$(".chip[data-filter]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      $$(".chip[data-filter]").forEach(function (c) { c.classList.remove("active"); c.setAttribute("aria-selected", "false"); });
+      chip.classList.add("active"); chip.setAttribute("aria-selected", "true");
+      renderProjects(chip.dataset.filter);
+    });
+  });
+
+  /* ---------- Nav ---------- */
+  var burger = $("#burger"), navLinks = $("#navLinks");
+  burger.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { navLinks.classList.remove("open"); }); });
+  var sections = ["home", "about", "services", "projects", "play", "contact"];
+  window.addEventListener("scroll", function () {
+    var current = "home";
+    sections.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) current = id;
+    });
+    $$("#navLinks a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + current); });
+  }, { passive: true });
+
+  /* Reveal on scroll */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach(function (el) { io.observe(el); });
+
+  /* ---------- Intro loader ---------- */
+  (function intro() {
+    var el = $("#intro"), word = $(".intro-word", el);
+    function finish() {
+      el.classList.add("done");
+      try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+      setTimeout(function () { el.remove(); }, 750);
+    }
+    var seen = false;
+    try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+    if (seen || reduced) { el.remove(); return; }
+    el.addEventListener("click", finish);
+    el.addEventListener("keydown", finish);
+    function showWord(text, hold, next) {
+      word.innerHTML = text.split("").map(function (ch) { return "<span>" + ch + "</span>"; }).join("");
+      $$("span", word).forEach(function (s, i) { setTimeout(function () { s.classList.add("in"); }, 60 * i); });
+      setTimeout(next, 60 * text.length + hold);
+    }
+    setTimeout(function () {
+      showWord("SAAD", 650, function () {
+        $$("span", word).forEach(function (s) { s.classList.remove("in"); });
+        setTimeout(function () { showWord("PORTFOLIO", 750, finish); }, 320);
+      });
+    }, 1050);
+    setTimeout(function () { if (document.body.contains(el)) finish(); }, 5200); /* safety */
+  })();
+
+  /* ---------- Starfield ---------- */
+  (function stars() {
+    var c = $("#starfield"), ctx = c.getContext("2d"), pts = [];
+    function size() {
+      c.width = innerWidth; c.height = innerHeight;
+      pts = Array.from({ length: Math.min(160, innerWidth / 9) }, function () {
+        return { x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.4 + .3, s: Math.random() * .18 + .04, tw: Math.random() * Math.PI * 2 };
+      });
+    }
+    size(); addEventListener("resize", size);
+    (function loop(t) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      pts.forEach(function (p) {
+        p.y -= p.s; if (p.y < -2) { p.y = c.height + 2; p.x = Math.random() * c.width; }
+        ctx.globalAlpha = .35 + .4 * Math.abs(Math.sin(t / 900 + p.tw));
+        ctx.fillStyle = "#cdd9ee"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (!reduced) requestAnimationFrame(loop);
+    })(0);
+  })();
+
+  /* ---------- Particle portrait ---------- */
+  (function portrait() {
+    var canvas = $("#portrait"), ctx = canvas.getContext("2d");
+    var particles = [], mouse = { x: -9999, y: -9999 }, W = 0, H = 0, disperse = 0;
+    var img = new Image();
+    img.onload = build;
+    img.src = window.ASSETS.photo;
+
+    function build() {
+      var rect = canvas.getBoundingClientRect();
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* Sample the photo: crop head/shoulders/arms (top ~80%) */
+      var cropW = img.width * 0.96, cropH = img.height * 0.80;
+      var cropX = img.width * 0.02, cropY = 0;
+      var scale = Math.min(W / cropW, H / cropH) * 1.04;
+      var dw = cropW * scale, dh = cropH * scale;
+      var ox = (W - dw) / 2, oy = (H - dh) / 2;
+      var off = document.createElement("canvas");
+      var step = W < 480 ? 4 : 3.4;
+      off.width = Math.ceil(dw / step); off.height = Math.ceil(dh / step);
+      var octx = off.getContext("2d");
+      octx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, off.width, off.height);
+      var px = octx.getImageData(0, 0, off.width, off.height).data;
+      particles = [];
+      for (var y = 0; y < off.height; y++) {
+        for (var x = 0; x < off.width; x++) {
+          var i = (y * off.width + x) * 4;
+          var lum = (px[i] * .299 + px[i + 1] * .587 + px[i + 2] * .114) / 255;
+          if (lum < 0.09) continue; /* skip black background */
+          var hx = ox + x * step, hy = oy + y * step;
+          particles.push({
+            hx: hx, hy: hy,
+            x: hx + (Math.random() - .5) * 260, y: hy - Math.random() * 220 - 40,
+            vx: 0, vy: 0,
+            r: (0.55 + lum * 1.5) * (W < 480 ? .85 : 1),
+            a: 0.25 + lum * 0.75,
+            warm: lum > 0.62
+          });
+        }
+      }
+    }
+    var resizeT;
+    addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(build, 220); });
+    canvas.addEventListener("pointermove", function (e) {
+      var r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    canvas.addEventListener("pointerleave", function () { mouse.x = -9999; mouse.y = -9999; });
+    addEventListener("scroll", function () {
+      var r = canvas.getBoundingClientRect();
+      disperse = Math.max(0, Math.min(1, -r.top / (r.height * 0.85)));
+    }, { passive: true });
+
+    (function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (var n = 0; n < particles.length; n++) {
+        var p = particles[n];
+        var tx = p.hx, ty = p.hy - disperse * (140 + (p.hy / Math.max(H, 1)) * 160);
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 6400) { var d = Math.sqrt(d2) || 1, f = (80 - d) / 80 * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx += (tx - p.x) * 0.045; p.vy += (ty - p.y) * 0.045;
+        p.vx *= 0.86; p.vy *= 0.86;
+        p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = p.a * (1 - disperse * 0.75);
+        ctx.fillStyle = p.warm ? "#ffffff" : "#b9c8de";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---------- Copy email ---------- */
+  $("#copyEmail").addEventListener("click", function () {
+    var btn = this;
+    function done() { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy email"; }, 2000); }
+    if (navigator.clipboard) navigator.clipboard.writeText(S.email).then(done, done);
+    else done();
+  });
+
+  /* ---------- Contact form ---------- */
+  $("#contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    var err = $("#formError");
+    if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = "Please fill your name, a valid email and a message.";
+      return;
+    }
+    err.textContent = "";
+    try {
+      var list = JSON.parse(localStorage.getItem("portfolioInquiries") || "[]");
+      list.unshift({ name: name, email: email, message: msg, date: new Date().toISOString() });
+      localStorage.setItem("portfolioInquiries", JSON.stringify(list));
+    } catch (ex) {}
+    f.reset();
+    $("#formOk").hidden = false;
+  });
+
+  /* ---------- Breakout game ---------- */
+  (function game() {
+    var canvas = $("#game"), ctx = canvas.getContext("2d");
+    var W = 0, H = 0, blocks = [], score = 0, lives = 3, total = 0;
+    var paddle = { w: 110, h: 10, x: 0 }, ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7 };
+    var playing = false, auto = true, keys = {}, running = false;
+
+    function buildBlocks() {
+      blocks = [];
+      var off = document.createElement("canvas");
+      off.width = 460; off.height = 150;
+      var o = off.getContext("2d");
+      o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle";
+      o.font = "700 52px 'Space Grotesk', Arial";
+      o.fillText("WEBSITES", 230, 38);
+      o.fillText("THAT SHIP", 230, 102);
+      var px = o.getImageData(0, 0, off.width, off.height).data;
+      var bw = W * 0.86, bh = bw * (150 / 460), ox = (W - bw) / 2, oy = H * 0.08;
+      var stepX = bw / 92, stepY = bh / 30;
+      for (var gy = 0; gy < 30; gy++) for (var gx = 0; gx < 92; gx++) {
+        var sx = Math.floor((gx + .5) / 92 * 460), sy = Math.floor((gy + .5) / 30 * 150);
+        if (px[(sy * 460 + sx) * 4 + 3] > 120) {
+          blocks.push({ x: ox + gx * stepX, y: oy + gy * stepY, w: stepX - 1.6, h: stepY - 1.6, alive: true });
+        }
+      }
+      total = blocks.length;
+    }
+    function resetBall() {
+      ball.x = W / 2; ball.y = H - 70;
+      var a = (Math.random() * .7 - .35) - Math.PI / 2, sp = Math.max(4.2, H / 115);
+      ball.vx = Math.cos(a) * sp; ball.vy = Math.sin(a) * sp;
+    }
+    function reset() {
+      score = 0; lives = 3; buildBlocks(); resetBall();
+      paddle.x = W / 2 - paddle.w / 2;
+      $("#gameScore").textContent = "0"; $("#gameLives").textContent = "3";
+      $("#gameHint").textContent = auto ? "Click or move to play" : "Break them all";
+    }
+    function size() {
+      var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paddle.w = Math.max(80, W * 0.16);
+      reset();
+    }
+    function takeControl() {
+      if (auto) { auto = false; reset(); }
+      playing = true;
+      $("#gameHint").textContent = "Break them all";
+    }
+    canvas.addEventListener("pointermove", function (e) {
+      takeControl();
+      var r = canvas.getBoundingClientRect();
+      paddle.x = Math.max(0, Math.min(W - paddle.w, e.clientX - r.left - paddle.w / 2));
+    });
+    canvas.addEventListener("pointerdown", takeControl);
+    canvas.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { takeControl(); keys[e.key] = true; e.preventDefault(); }
+    });
+    canvas.addEventListener("keyup", function (e) { keys[e.key] = false; });
+    $("#gameReset").addEventListener("click", function () { auto = false; playing = true; reset(); canvas.focus(); });
+
+    function step() {
+      if (keys.ArrowLeft) paddle.x = Math.max(0, paddle.x - 8);
+      if (keys.ArrowRight) paddle.x = Math.min(W - paddle.w, paddle.x + 8);
+      if (auto) paddle.x += ((ball.x - paddle.w / 2) - paddle.x) * 0.14;
+      ball.x += ball.vx; ball.y += ball.vy;
+      if (ball.x < ball.r || ball.x > W - ball.r) ball.vx *= -1;
+      if (ball.y < ball.r) ball.vy *= -1;
+      var py = H - 34;
+      if (ball.vy > 0 && ball.y + ball.r >= py && ball.y + ball.r <= py + paddle.h + 8 &&
+          ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+        var rel = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+        var sp = Math.hypot(ball.vx, ball.vy) * 1.012;
+        var ang = rel * 1.05 - Math.PI / 2;
+        ball.vx = Math.cos(ang) * sp; ball.vy = Math.sin(ang) * sp;
+        ball.y = py - ball.r;
+      }
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        if (!b.alive) continue;
+        if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+          b.alive = false; score++;
+          $("#gameScore").textContent = score + " / " + total;
+          var overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
+          var overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
+          if (overlapX < overlapY) ball.vx *= -1; else ball.vy *= -1;
+          break;
+        }
+      }
+      if (score >= total && total > 0) {
+        $("#gameHint").textContent = "You broke it all. Respect.";
+        buildBlocks(); score = 0; $("#gameScore").textContent = "0 / " + total;
+      }
+      if (ball.y - ball.r > H) {
+        if (auto) { resetBall(); }
+        else {
+          lives--; $("#gameLives").textContent = lives;
+          if (lives <= 0) { $("#gameHint").textContent = "Game over — hit Reset"; lives = 3; $("#gameLives").textContent = lives; buildBlocks(); score = 0; }
+          resetBall();
+        }
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#e8edf5";
+      blocks.forEach(function (b) { if (b.alive) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 2); ctx.fill(); } });
+      ctx.fillStyle = "#ff3b1f";
+      ctx.beginPath(); ctx.roundRect(paddle.x, H - 34, paddle.w, paddle.h, 5); ctx.fill();
+      ctx.shadowColor = "rgba(255,59,31,.8)"; ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    new IntersectionObserver(function (entries) {
+      running = entries[0].isIntersecting;
+    }, { threshold: 0.15 }).observe(canvas);
+    (function loop() {
+      if (running && W) { step(); draw(); }
+      requestAnimationFrame(loop);
+    })();
+    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 220); });
+    size();
+  })();
+})();

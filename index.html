@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Jameel — Web Developer | Portfolio</title>
+<meta name="description" content="Saad Jameel is a freelance web developer in Pakistan building business, e-commerce and custom websites with HTML, CSS, JavaScript, React and AI-assisted development.">
+<meta name="author" content="Saad Jameel">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saad Jameel — Web Developer">
+<meta property="og:description" content="Websites that ship. Business, e-commerce and custom websites by Saad Jameel, freelance web developer based in Pakistan, working worldwide.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saad Jameel — Web Developer">
+<meta name="twitter:description" content="Websites that ship. Business, e-commerce and custom websites by Saad Jameel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='700' fill='%23ff3b1f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<!-- Intro loader -->
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="intro-dot" aria-hidden="true"></div>
+  <div class="intro-word" aria-hidden="true"></div>
+  <p class="intro-hint">Tap to skip</p>
+</div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#home">SAAD&nbsp;JAMEEL</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="#home" class="active">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#play">PLAY</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <p class="pill reveal"><span class="dot-live"></span> Available for freelance projects</p>
+    <div class="hero-stage">
+      <canvas id="portrait" aria-label="Particle portrait of Saad Jameel" role="img"></canvas>
+      <h1 class="hero-title chrome" id="heroTitle">PORTFOLIO</h1>
+      <p class="hero-role"><em id="heroRole">Web Developer</em></p>
+    </div>
+    <p class="hero-sub reveal" id="heroSub">I build fast, modern websites for businesses — business sites, e-commerce stores and custom web experiences that turn visitors into customers.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-red" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="#contact">Hire Me</a>
+    </div>
+    <div class="socials reveal" id="socials" aria-label="Social links"></div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about">↓</a>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <p class="label reveal">ABOUT ME</p>
+    <h2 class="giant chrome reveal">Intro</h2>
+    <div class="about-grid">
+      <figure class="about-photo reveal">
+        <img id="aboutImg" alt="Saad Jameel — black and white portrait">
+        <figcaption>Saad Jameel · Pakistan</figcaption>
+      </figure>
+      <div class="glass reveal">
+        <h3>Hi, I'm Saad.</h3>
+        <p id="aboutText">I'm a freelance web developer based in Pakistan, working with clients locally and worldwide. I build business, e-commerce and custom websites with HTML, CSS, JavaScript and React — using AI-assisted development to ship faster without cutting quality.</p>
+        <p id="aboutText2">My recent work includes live e-commerce stores and demo websites for bakeries and cake brands. I care about clean design, mobile-first layouts, and websites that actually help a business get inquiries and sales.</p>
+        <ul class="facts">
+          <li><strong>Education</strong><span>Intermediate in Computer Science (ICS), Punjab · 2025–2026</span></li>
+          <li><strong>Focus</strong><span>Web Development · E-commerce · SEO</span></li>
+          <li><strong>Based in</strong><span>Pakistan · Remote, worldwide</span></li>
+        </ul>
+        <a class="btn btn-red" id="cvBtn" href="#" download="Saad-Jameel-CV.pdf">Download CV</a>
+      </div>
+    </div>
+
+    <h3 class="stack-title reveal">THE STACK</h3>
+    <div class="marquee-wrap" id="stackMarquee" aria-label="Skills"></div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <p class="label reveal">SERVICES</p>
+    <h2 class="giant chrome right reveal">WHAT I<br>CAN DO</h2>
+    <div class="services" id="serviceList"></div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <p class="label reveal">SELECTED WORK</p>
+    <h2 class="giant chrome reveal">FEATURED<br>WORK</h2>
+    <div class="filters reveal" role="tablist" aria-label="Filter projects">
+      <button class="chip active" data-filter="All" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="Development" role="tab" aria-selected="false">Development</button>
+      <button class="chip" data-filter="Marketing" role="tab" aria-selected="false">Marketing</button>
+      <button class="chip" data-filter="SEO" role="tab" aria-selected="false">SEO</button>
+    </div>
+    <div id="projectList"></div>
+    <p class="empty-note" id="projectEmpty" hidden>No projects in this category yet — check Development, or ask me on WhatsApp.</p>
+  </section>
+
+  <!-- Play -->
+  <section class="section" id="play">
+    <p class="label reveal">PLAY</p>
+    <h2 class="giant chrome reveal">BREAK IT<br>IF YOU CAN</h2>
+    <div class="game-shell reveal">
+      <div class="game-hud">
+        <span>Score <strong id="gameScore">0</strong></span>
+        <span id="gameHint">Click or move to play</span>
+        <span>Balls <strong id="gameLives">3</strong></span>
+        <button class="chip" id="gameReset" type="button">Reset</button>
+      </div>
+      <canvas id="game" tabindex="0" aria-label="Breakout game. Use mouse, touch, or left and right arrow keys to move the paddle."></canvas>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <p class="pill reveal"><span class="dot-live"></span> Available for freelance projects</p>
+    <h2 class="contact-title reveal">LET'S BUILD<br><em class="gradient-text">WEBSITES THAT</em><br>SELL.</h2>
+    <p class="contact-sub reveal" id="contactText">Have a business that needs a website, or a store that needs a redesign? Tell me about it — I usually reply the same day.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-red" href="mailto:saadjameel2208@gmail.com">Send an email</a>
+      <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
+    </div>
+
+    <div class="contact-grid">
+      <form class="glass reveal" id="contactForm" novalidate>
+        <h3>Send an inquiry</h3>
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Message<textarea name="message" rows="4" required placeholder="Tell me about your project…"></textarea></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn btn-red" type="submit">Send message</button>
+        <p class="form-ok" id="formOk" hidden>Message sent! I'll get back to you soon. Prefer email? <a href="mailto:saadjameel2208@gmail.com">saadjameel2208@gmail.com</a></p>
+      </form>
+      <aside class="glass reveal">
+        <ul class="facts">
+          <li><strong>Email</strong><span><a href="mailto:saadjameel2208@gmail.com">saadjameel2208@gmail.com</a></span></li>
+          <li><strong>WhatsApp</strong><span><a href="https://wa.me/923277377973" target="_blank" rel="noopener">+92 327 7377973</a></span></li>
+          <li><strong>Based in</strong><span>Pakistan · Remote worldwide</span></li>
+          <li><strong>Focus</strong><span>Web Development · E-commerce · SEO</span></li>
+        </ul>
+        <p class="label small">ELSEWHERE</p>
+        <div class="socials" id="socials2"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Saad Jameel. Built with HTML, CSS &amp; JavaScript.</p>
+  <p><a href="admin.html">Admin</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923277377973?text=Hi%20Saad%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.4.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3C7.8 11.1 11.5 7.4 16 7.4s8.2 3.7 8.2 8.3-3.7 9.1-8.2 9.1zm4.5-6.7c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-2.2-1.1-3.6-2-5-4.4-.4-.6.4-.6 1-2.1.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.1 2.4 2.7 4.4 5.9 6 2 .9 2.6 1 3.5.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script src="js/assets.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Saad Jameel Portfolio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .admin{max-width:980px;margin:0 auto;padding:6.5rem 1.4rem 4rem;position:relative;z-index:1}
+  .admin h1{font-family:var(--font-h);font-size:clamp(2.2rem,6vw,3.6rem)}
+  .note{border:1px solid rgba(255,122,26,.5);background:rgba(255,122,26,.08);border-radius:14px;padding:1rem 1.2rem;color:#fed7aa;margin:1.4rem 0 2.4rem;font-size:.92rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.6rem;margin-bottom:1.8rem}
+  .card h2{font-family:var(--font-h);margin-bottom:1.1rem}
+  .card label{display:block;font-size:.83rem;font-weight:600;margin-bottom:1rem}
+  .card input,.card textarea,.card select{width:100%;margin-top:.4rem;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:.75rem .95rem;font-family:var(--font-b);font-size:.93rem}
+  .card input:focus,.card textarea:focus,.card select:focus{outline:none;border-color:var(--red)}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .item{border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+  .item-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:.8rem}
+  .item-head strong{font-family:var(--font-h)}
+  .danger{background:transparent;border:1px solid #7f1d1d;color:#f87171;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;font-weight:600}
+  .danger:hover{background:#7f1d1d;color:#fff}
+  .saved{color:#4ade80;font-size:.9rem;min-height:1.3em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">SAAD&nbsp;JAMEEL</a>
+  <nav class="nav-links" style="display:flex" aria-label="Admin">
+    <a href="index.html">← VIEW SITE</a>
+  </nav>
+</header>
+
+<main class="admin">
+  <p class="label">OWNER ADMIN</p>
+  <h1 class="chrome">Admin Panel</h1>
+  <p class="note">Edits save in this browser (localStorage). For multi-device admin, connect a database later. This page has no login — anyone who opens it on this device can edit the local copy, so don't share admin edits as a public feature.</p>
+
+  <section class="card">
+    <h2>Projects</h2>
+    <div id="projectEditors"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="addProject" type="button">+ Add project</button>
+      <button class="btn btn-red" id="saveProjects" type="button">Save projects</button>
+      <span class="saved" id="savedProjects"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Skills</h2>
+    <label>One skill per line
+      <textarea id="skillsText" rows="8"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn btn-red" id="saveSkills" type="button">Save skills</button>
+      <span class="saved" id="savedSkills"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Site text &amp; links</h2>
+    <div class="grid2">
+      <label>Hero role<input id="set-heroRole"></label>
+      <label>Email<input id="set-email" type="email"></label>
+      <label>WhatsApp link<input id="set-whatsapp"></label>
+      <label>Fiverr link<input id="set-fiverr"></label>
+      <label>Instagram link<input id="set-instagram"></label>
+      <label>LinkedIn link<input id="set-linkedin" placeholder="https://linkedin.com/in/…"></label>
+      <label>GitHub link<input id="set-github" placeholder="https://github.com/…"></label>
+    </div>
+    <label>Hero subtitle<textarea id="set-heroSub" rows="2"></textarea></label>
+    <label>About paragraph 1<textarea id="set-aboutText" rows="3"></textarea></label>
+    <label>About paragraph 2<textarea id="set-aboutText2" rows="3"></textarea></label>
+    <label>Contact text<textarea id="set-contactText" rows="2"></textarea></label>
+    <div class="row">
+      <button class="btn btn-red" id="saveSettings" type="button">Save text &amp; links</button>
+      <span class="saved" id="savedSettings"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Contact inquiries</h2>
+    <div id="inquiryList"></div>
+  </section>
+
+  <section class="card">
+    <h2>Backup</h2>
+    <div class="row">
+      <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON</button>
+      <label class="btn btn-ghost" style="margin:0;cursor:pointer">Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
+      <button class="danger" id="resetBtn" type="button">Reset to defaults</button>
+      <span class="saved" id="savedBackup"></span>
+    </div>
+  </section>
+</main>
+
+<script src="js/assets.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
