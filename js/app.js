@@ -169,10 +169,12 @@
     size(); addEventListener("resize", size);
     (function loop(t) {
       ctx.clearRect(0, 0, c.width, c.height);
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.fillStyle = light ? "#b45309" : "#cdd9ee";
       pts.forEach(function (p) {
         p.y -= p.s; if (p.y < -2) { p.y = c.height + 2; p.x = Math.random() * c.width; }
-        ctx.globalAlpha = .35 + .4 * Math.abs(Math.sin(t / 900 + p.tw));
-        ctx.fillStyle = "#cdd9ee"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+        ctx.globalAlpha = (.35 + .4 * Math.abs(Math.sin(t / 900 + p.tw))) * (light ? .45 : 1);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
       });
       ctx.globalAlpha = 1;
       if (!reduced) requestAnimationFrame(loop);
@@ -247,8 +249,10 @@
       disperse = Math.max(0, Math.min(1, -r.top / (r.height * 0.85)));
     }, { passive: true });
 
+    var lightPortrait = false;
     (function loop() {
       if (!portraitVisible || !W) { requestAnimationFrame(loop); return; }
+      lightPortrait = document.documentElement.getAttribute("data-theme") === "light";
       ctx.clearRect(0, 0, W, H);
       for (var n = 0; n < particles.length; n++) {
         var p = particles[n];
@@ -258,9 +262,17 @@
         p.vx += (tx - p.x) * 0.045; p.vy += (ty - p.y) * 0.045;
         p.vx *= 0.86; p.vy *= 0.86;
         p.x += p.vx; p.y += p.vy;
-        ctx.globalAlpha = p.a * (1 - disperse * 0.75);
-        ctx.fillStyle = p.warm ? "#ffffff" : "#b9c8de";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+        if (lightPortrait) {
+          /* Ink on ivory: dark photo areas (hair/shadow) draw strongest */
+          var lum = Math.max(0, Math.min(1, (p.a - 0.25) / 0.75));
+          ctx.globalAlpha = (0.18 + (1 - lum) * 0.82) * (1 - disperse * 0.75);
+          ctx.fillStyle = p.warm ? "#44403c" : "#1c1917";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.25 - lum * 0.55), 0, 7); ctx.fill();
+        } else {
+          ctx.globalAlpha = p.a * (1 - disperse * 0.75);
+          ctx.fillStyle = p.warm ? "#ffffff" : "#b9c8de";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
       requestAnimationFrame(loop);
@@ -539,7 +551,7 @@
     }
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "#e8edf5";
+      ctx.fillStyle = document.documentElement.getAttribute("data-theme") === "light" ? "#292524" : "#e8edf5";
       blocks.forEach(function (b) { if (b.alive) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 2); ctx.fill(); } });
       ctx.fillStyle = "#ff3b1f";
       ctx.beginPath(); ctx.roundRect(paddle.x, H - 34, paddle.w, paddle.h, 5); ctx.fill();

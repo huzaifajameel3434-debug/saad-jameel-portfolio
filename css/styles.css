@@ -468,3 +468,125 @@ html.js-anim .label.small.reveal{letter-spacing:.35em}
   .service .service-num,.service .service-arrow{opacity:1!important;transform:none!important;transition:none!important}
   .label.reveal{letter-spacing:.35em!important}
 }
+
+/* ---------- Mouse animation + dark/light mode (js/mouse.js) ---------- */
+body{transition:background-color .45s ease,color .45s ease}
+.nav{gap:1.2rem}
+.brand{margin-right:auto;order:1}
+.nav-links{order:2}
+.theme-toggle{order:3;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;position:relative;z-index:2;
+  display:inline-flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s,transform .25s}
+.theme-toggle:hover{border-color:var(--red);transform:rotate(18deg) scale(1.06)}
+.theme-toggle svg{position:absolute;transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.3,1)}
+.theme-toggle .icon-moon{opacity:0;transform:rotate(-90deg) scale(.5)}
+html[data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(90deg) scale(.5)}
+html[data-theme="light"] .theme-toggle .icon-moon{opacity:1;transform:none}
+.burger{order:4}
+
+/* Custom cursor (JS adds .has-cursor only for fine pointers, no reduced-motion) */
+html.has-cursor,html.has-cursor a,html.has-cursor button,html.has-cursor .chip,
+html.has-cursor label,html.has-cursor canvas,html.has-cursor #intro{cursor:none}
+html.has-cursor input,html.has-cursor textarea,html.has-cursor select,
+html.has-cursor [contenteditable]{cursor:text}
+.cursor-dot{position:fixed;left:0;top:0;width:8px;height:8px;border-radius:50%;background:var(--red);
+  pointer-events:none;z-index:9999;opacity:0;box-shadow:0 0 12px rgba(255,59,31,.75);will-change:transform}
+.cursor-ring{position:fixed;left:0;top:0;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid rgba(255,59,31,.65);pointer-events:none;z-index:9998;opacity:0;
+  display:flex;align-items:center;justify-content:center;will-change:transform;
+  transition:background-color .25s ease,border-color .25s ease}
+.cursor-ring.is-link{background:rgba(255,59,31,.08);border-color:rgba(255,59,31,.9)}
+.cursor-ring.is-view{background:rgba(255,59,31,.92);border-color:transparent}
+.cursor-label{font-family:var(--font-h);font-size:.42rem;font-weight:700;letter-spacing:.14em;color:#fff;opacity:0;transition:opacity .2s}
+.cursor-ring.is-view .cursor-label{opacity:1}
+.cursor-spotlight{position:fixed;left:0;top:0;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(255,59,31,.13),rgba(255,122,26,.05) 42%,transparent 68%);
+  mix-blend-mode:screen;will-change:transform;transition:opacity .4s ease}
+.cursor-spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--red);
+  pointer-events:none;z-index:9997;box-shadow:0 0 8px rgba(255,59,31,.8)}
+.cursor-spark.orange{background:var(--orange);box-shadow:0 0 8px rgba(255,122,26,.8)}
+.magnetic{will-change:transform}
+@media (pointer:coarse){.cursor-dot,.cursor-ring,.cursor-spotlight,.cursor-spark{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  .cursor-dot,.cursor-ring,.cursor-spotlight,.cursor-spark{display:none!important}
+  .theme-toggle svg{transition:none}
+}
+
+/* ---------- Light mode: premium ivory, dark metallic chrome, red accent stays ---------- */
+html[data-theme="light"]{
+  --bg:#faf6ef; --panel:rgba(255,255,255,.72); --line:rgba(28,25,23,.14);
+  --text:#1c1917; --muted:#5c554d;
+}
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="light"] ::-webkit-scrollbar-track{background:#efe7da}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c9bda9}
+html[data-theme="light"] .chrome{
+  background:linear-gradient(180deg,#44403c 0%,#1c1917 30%,#78716c 48%,#292524 55%,#0c0a09 78%,#57534e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 20px rgba(28,25,23,.14));
+}
+html[data-theme="light"] .glass{box-shadow:0 18px 44px rgba(87,64,35,.10)}
+html[data-theme="light"] .pill{background:rgba(255,255,255,.65)}
+html[data-theme="light"] .btn-ghost:hover{border-color:#1c1917}
+html[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.7)}
+html[data-theme="light"] .cursor-spotlight{mix-blend-mode:multiply;opacity:.55;
+  background:radial-gradient(circle,rgba(255,59,31,.10),rgba(255,122,26,.04) 42%,transparent 68%)}
+html[data-theme="light"] .glow-orb{opacity:.45}
+
+/* Intro */
+html[data-theme="light"] #intro{background:#faf6ef}
+html[data-theme="light"] .intro-dot{background:#1c1917;box-shadow:0 0 40px 18px rgba(28,25,23,.28),0 0 120px 60px rgba(255,59,31,.16)}
+html[data-theme="light"] .intro-word span{background:linear-gradient(180deg,#44403c,#1c1917 50%,#78716c 56%,#0c0a09);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .intro-hint{color:#8a7f72}
+
+/* Nav */
+html[data-theme="light"] .nav{background:linear-gradient(180deg,rgba(250,246,239,.94),rgba(250,246,239,.6) 70%,transparent)}
+html[data-theme="light"] .nav-links a:hover{color:#1c1917}
+html[data-theme="light"] .burger span{background:#1c1917}
+@media (max-width:860px){
+  html[data-theme="light"] .nav-links:not(.admin-links){background:rgba(250,246,239,.97)}
+}
+
+/* Hero / about / stack */
+html[data-theme="light"] .hero-role{color:#44403c}
+html[data-theme="light"] .socials a:hover{color:#1c1917}
+html[data-theme="light"] .about-photo figcaption{background:#fff;color:var(--muted)}
+html[data-theme="light"] .marquee span{color:#a89c8c}
+html[data-theme="light"] .marquee span:hover{color:#1c1917}
+
+/* Services / projects */
+html[data-theme="light"] .service-head:hover{background:rgba(28,25,23,.035)}
+html[data-theme="light"] .chip:hover{color:#1c1917;border-color:#1c1917}
+html[data-theme="light"] .chip.active{color:#fff;border-color:var(--red)}
+html[data-theme="light"] .project h3 em{color:#57534e}
+html[data-theme="light"] .project-img{box-shadow:0 22px 50px rgba(87,64,35,.16)}
+html[data-theme="light"] .project:only-child .project-img{box-shadow:0 30px 70px rgba(87,64,35,.22)}
+html[data-theme="light"] .case-study h4{color:#1c1917}
+
+/* Demo / process / pricing / FAQ / testimonials */
+html[data-theme="light"] .demo-lead{color:#44403c}
+html[data-theme="light"] .demo-lead strong,
+html[data-theme="light"] .process-note strong,
+html[data-theme="light"] .pricing-note strong,
+html[data-theme="light"] .price-card .price strong{color:#1c1917}
+html[data-theme="light"] #demoForm input,html[data-theme="light"] #demoForm select,html[data-theme="light"] #demoForm textarea,
+html[data-theme="light"] .contact-grid input,html[data-theme="light"] .contact-grid textarea,
+html[data-theme="light"] .card input,html[data-theme="light"] .card textarea,html[data-theme="light"] .card select{
+  background:rgba(255,255,255,.85);color:var(--text)}
+html[data-theme="light"] #demoForm select option{background:#fff;color:#1c1917}
+html[data-theme="light"] .form-fallback{color:#b91c1c}
+html[data-theme="light"] .form-fallback a{color:#1c1917}
+html[data-theme="light"] .form-error{color:#dc2626}
+html[data-theme="light"] .form-ok{color:#15803d}
+html[data-theme="light"] .testimonial blockquote{color:#292524}
+html[data-theme="light"] .video-shell{box-shadow:0 24px 55px rgba(87,64,35,.22)}
+
+/* Game */
+html[data-theme="light"] .game-shell{background:rgba(255,255,255,.55)}
+html[data-theme="light"] .game-hud strong{color:#1c1917}
+html[data-theme="light"] #game{background:#fffaf2}
+
+/* Admin (saved theme respected) */
+html[data-theme="light"] .note{color:#9a3412}
+html[data-theme="light"] .saved{color:#15803d}
