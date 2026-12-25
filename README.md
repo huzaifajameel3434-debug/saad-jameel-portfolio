@@ -11,7 +11,7 @@ No build step. Pure HTML / CSS / vanilla JavaScript, deployable as-is on Vercel.
 - **Intro loader** — glowing dot → `SAAD` assembles → morphs into `PORTFOLIO` (once per session, tap to skip, reduced-motion aware)
 - **Particle portrait** — Saad's photo rendered as canvas particles; scatter with the mouse, disperse on scroll
 - **Free Demo First** — request form (business, WhatsApp, website type) + instant WhatsApp button with prefilled details; pay only after approving the demo
-- **About + intro video + Download CV** — real framed photo, 28-second intro video (lazy-loaded), bio, and his updated one-page CV PDF (ÉCORCE, PowerHouse Gym and POSTURA featured projects)
+- **About + intro video + Download CV** — real framed photo, 46-second intro video (lazy-loaded), bio, and his updated one-page CV PDF (ÉCORCE, PowerHouse Gym and POSTURA featured projects)
 - **The Stack** — scrolling skill marquee
 - **What I Can Do** — numbered expandable services
 - **How It Works** — 4-step process with honest timelines (business 3–7 days, e-commerce 7–14 days after approval)
