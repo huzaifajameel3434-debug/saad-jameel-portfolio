@@ -1,10 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 4 (2026-12-26): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym + POSTURA; older saved project lists are
-   migrated away, while settings/skills/services/testimonials and inquiries
-   are preserved. Projects added in admin on v4 survive (version matches). */
-window.DATA_VERSION = 4;
+   DATA_VERSION 5 (2026-12-26): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA — and services are only
+   Business Websites, E-commerce Stores and Website Redesign. Older saved
+   project/service lists are migrated away, while settings/skills/
+   testimonials and inquiries are preserved. Admin additions on v5 survive. */
+window.DATA_VERSION = 5;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -28,9 +29,7 @@ window.DEFAULT_DATA = {
   services: [
     { title: "Business Websites", text: "A clean, fast, mobile-first website for your business — services, gallery, contact and WhatsApp built in, so customers can find you and reach you in one tap." },
     { title: "E-commerce Stores", text: "Online stores with product pages, cart and checkout flow, designed to look premium and make buying easy on any phone." },
-    { title: "Website Redesign", text: "Your old or slow website, rebuilt modern: better design, faster loading, clearer content and a layout that works on mobile first." },
-    { title: "AI-Assisted Web Development", text: "Modern development workflow using AI tools to build and iterate faster — custom features, animations and admin panels without agency timelines." },
-    { title: "SEO & Digital Growth", text: "Search-friendly structure, meta tags, sitemaps and performance basics, plus guidance on Google Ads and social media to bring visitors in." }
+    { title: "Website Redesign", text: "Your old or slow website, rebuilt modern: better design, faster loading, clearer content and a layout that works on mobile first." }
   ],
   projects: [
     {
@@ -95,8 +94,9 @@ window.loadPortfolioData = function () {
     if (raw) {
       var saved = JSON.parse(raw);
       if (saved.version !== window.DATA_VERSION) {
-        /* Migrate: replace saved projects with current defaults, keep the rest */
+        /* Migrate: replace saved projects + services with current defaults */
         saved.projects = JSON.parse(JSON.stringify(window.DEFAULT_DATA.projects));
+        saved.services = JSON.parse(JSON.stringify(window.DEFAULT_DATA.services));
         if (saved.settings && /^My recent work includes/.test(saved.settings.aboutText2 || "")) {
           saved.settings.aboutText2 = window.DEFAULT_DATA.settings.aboutText2;
         }
