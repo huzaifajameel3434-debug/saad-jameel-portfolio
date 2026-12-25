@@ -1,11 +1,15 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
-   (saved from admin.html) and falls back to these defaults. */
+   (saved from admin.html) and falls back to these defaults.
+   DATA_VERSION 2 (2026-12-26): projects reset to only the ones Saad gives —
+   ÉCORCE is the sole project; older saved project lists are migrated away,
+   while settings/skills/services/testimonials and inquiries are preserved. */
+window.DATA_VERSION = 2;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
     heroSub: "I build fast, modern websites for businesses — business sites, e-commerce stores and custom web experiences that turn visitors into customers.",
     aboutText: "I'm a freelance web developer based in Pakistan, working with clients locally and worldwide. I build business, e-commerce and custom websites with HTML, CSS, JavaScript and React — using AI-assisted development to ship faster without cutting quality.",
-    aboutText2: "My recent work includes live e-commerce stores and demo websites for bakeries and cake brands. I care about clean design, mobile-first layouts, and websites that actually help a business get inquiries and sales.",
+    aboutText2: "I build business, e-commerce and luxury brand websites — clean design, mobile-first layouts, and pages that actually help a business get inquiries and sales.",
     contactText: "Have a business that needs a website, or a store that needs a redesign? Tell me about it — I usually reply the same day.",
     email: "saadjameel2208@gmail.com",
     whatsapp: "https://wa.me/923277377973",
@@ -29,68 +33,20 @@ window.DEFAULT_DATA = {
   ],
   projects: [
     {
-      title: "POSTURA",
-      accent: "ergonomic store",
+      title: "ÉCORCE",
+      accent: "Parfums",
       category: "Development",
-      description: "A live e-commerce store for ergonomic products — product catalogue, bundles, journal, admin panel and a mobile-first shopping experience.",
+      description: "A luxury perfume e-commerce experience — cinematic preloader, floating fragrance bottles, a burgundy seal hero, fullscreen menu, fragrance story with buy section, notes journey and gallery.",
       caseStudy: {
-        challenge: "An ergonomic-products store needed to look premium and trustworthy, with room to manage a growing catalogue without touching code.",
-        built: "Full e-commerce store: product catalogue and bundles, premium product pages, journal, search and wishlist, plus an admin panel for products and orders.",
-        result: "Live store with 30 products published, mobile-first shopping experience and SEO-ready structure."
+        challenge: "A perfume brand needed a cinematic, luxury feel online — not a plain shop grid.",
+        built: "An ivory, burgundy and gold experience: preloader counter, 10 floating fragrance bottles, burgundy seal hero, fullscreen menu, fragrance story with buy section, notes journey and gallery.",
+        result: "Live on Vercel with smooth scroll motion and a mobile-friendly layout."
       },
-      tags: ["E-commerce", "Admin panel", "SEO"],
-      imageKey: "postura",
+      tags: ["E-commerce", "Luxury Branding", "Animation", "Responsive"],
+      imageKey: "ecorce",
       image: "",
-      live: "https://getpostura.vercel.app",
-      github: ""
-    },
-    {
-      title: "Brotherz&Co",
-      accent: "fitness store",
-      category: "Development",
-      description: "Fitness e-commerce website with product listings, cart and a bold brand look built for supplements and gym gear.",
-      caseStudy: {
-        challenge: "A fitness brand selling supplements and gym gear needed an online store that matched its bold identity and worked smoothly on phones.",
-        built: "E-commerce website with product catalogue, product pages, cart experience and a strong dark brand look.",
-        result: "Live fitness store customers can browse and shop from any device."
-      },
-      tags: ["E-commerce", "Responsive", "Branding"],
-      imageKey: "brotherz",
-      image: "",
-      live: "https://brotherzcofitness.vercel.app",
-      github: ""
-    },
-    {
-      title: "SOSO Bakery",
-      accent: "website demo",
-      category: "Development",
-      description: "Demo website for a bakery — menu showcase, warm food-first design and WhatsApp ordering flow. Built as a client demo.",
-      caseStudy: {
-        challenge: "A bakery in Langa needed a simple way for customers to see the menu and order without a complicated checkout.",
-        built: "Warm, food-first demo website with menu showcase and a WhatsApp ordering flow — customers pick items and order in chat.",
-        result: "Demo ready for the owner to review, built around muffins, scones and WhatsApp orders."
-      },
-      tags: ["Business website", "Demo", "WhatsApp"],
-      imageKey: "soso",
-      image: "",
-      live: "",
-      github: ""
-    },
-    {
-      title: "Alenz O'Cakes",
-      accent: "website demo",
-      category: "Development",
-      description: "Demo website for a cake brand — elegant gallery, flavour showcase and inquiry flow for custom cake orders.",
-      caseStudy: {
-        challenge: "A Dubai cake brand needed an elegant online presence to show custom cakes and turn viewers into enquiries.",
-        built: "Demo website with cake gallery, flavour showcase and a WhatsApp enquiry flow for custom orders.",
-        result: "Demo ready for review, designed to make ordering a custom cake feel easy."
-      },
-      tags: ["Business website", "Demo", "Gallery"],
-      imageKey: "alenz",
-      image: "",
-      live: "",
-      github: ""
+      live: "https://ecorce-perfume-website.vercel.app",
+      github: "https://github.com/huzaifajameel3434-debug/ecorce-perfume-website"
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.
@@ -105,6 +61,15 @@ window.loadPortfolioData = function () {
     var raw = localStorage.getItem("portfolioData");
     if (raw) {
       var saved = JSON.parse(raw);
+      if (saved.version !== window.DATA_VERSION) {
+        /* Migrate: replace saved projects with current defaults, keep the rest */
+        saved.projects = JSON.parse(JSON.stringify(window.DEFAULT_DATA.projects));
+        if (saved.settings && /^My recent work includes/.test(saved.settings.aboutText2 || "")) {
+          saved.settings.aboutText2 = window.DEFAULT_DATA.settings.aboutText2;
+        }
+        saved.version = window.DATA_VERSION;
+        try { localStorage.setItem("portfolioData", JSON.stringify(saved)); } catch (e2) {}
+      }
       if (saved.settings) Object.assign(data.settings, saved.settings);
       if (Array.isArray(saved.skills) && saved.skills.length) data.skills = saved.skills;
       if (Array.isArray(saved.services) && saved.services.length) data.services = saved.services;
@@ -121,5 +86,6 @@ window.loadPortfolioData = function () {
       if (Array.isArray(saved.testimonials)) data.testimonials = saved.testimonials;
     }
   } catch (e) { /* corrupted storage -> defaults */ }
+  data.version = window.DATA_VERSION;
   return data;
 };

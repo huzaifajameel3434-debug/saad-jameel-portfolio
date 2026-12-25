@@ -129,6 +129,11 @@ img{max-width:100%;display:block}
 .project h3{font-family:var(--font-h);font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:.6rem 0}
 .project h3 em{font-family:Georgia,serif;font-weight:400;color:#d4d4d8}
 .project p{color:var(--muted);margin-bottom:1.2rem}
+/* Single featured project: large intentional editorial card */
+.project:only-child{grid-template-columns:1.45fr 1fr;gap:3.5rem;margin-bottom:2rem}
+.project:only-child .project-img{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.project:only-child .project-img img{aspect-ratio:16/10}
+.project:only-child h3{font-size:clamp(2.6rem,6vw,4.4rem)}
 .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .tags span{font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--muted)}
 .empty-note{color:var(--muted);text-align:center;padding:2rem 0 4rem}
@@ -238,6 +243,9 @@ footer a:hover{color:var(--red)}
   .project{gap:1.35rem;margin-bottom:3.4rem}
   .project-img{border-radius:16px}
   .project h3{font-size:clamp(1.85rem,8.6vw,2.7rem)}
+  .project:only-child{grid-template-columns:1fr;gap:1.35rem}
+  .project:only-child h3{font-size:clamp(2.2rem,10vw,3rem)}
+  .project:only-child .project-img img{aspect-ratio:16/10}
   .project p{font-size:.97rem}
   .project .btn{width:100%;min-height:54px;display:inline-flex;align-items:center;justify-content:center;margin-top:.6rem}
   .project .btn:first-of-type{margin-top:0}
