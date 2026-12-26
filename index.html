@@ -31,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>/* Theme before first paint: saved choice wins, default cinematic dark (no flash) */
 try{if(localStorage.getItem("portfolioTheme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css?v=anim1">
+<link rel="stylesheet" href="css/styles.css?v=trust1">
 <script>/* Scroll animations opt-in before first paint; no-JS / reduced-motion stays fully visible */
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim");</script>
 <script type="application/ld+json">
@@ -172,7 +172,31 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.docum
      "name": "What payment methods do you accept?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Payment details are confirmed with Saad directly before work starts, so we use the method that works best for your country."
+      "text": "No payment before you approve the free demo. After approval, payment details are confirmed with Saad directly before work starts, so we use the method that works best for your country."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is domain and hosting included?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Domain and hosting are not included in my price — I guide you to buy them in your own name and pay the provider directly, so you fully own your website. No hidden charges from my side."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many revisions do I get, and is there support after launch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Revisions continue until the demo feels right. After launch you also get 30 days of free support for small fixes and guidance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How fast do you reply?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Message me on WhatsApp or email and I reply within 24 hours — usually much faster."
      }
     }
    ]
@@ -338,6 +362,18 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.docum
     <p class="empty-note" id="projectEmpty" hidden>No projects in this category yet — check Development, or ask me on WhatsApp.</p>
   </section>
 
+  <!-- Client trust -->
+  <section class="section trust" id="trust">
+    <p class="label reveal">CLIENT TRUST</p>
+    <h2 class="giant chrome reveal">WHY CLIENTS<br>TRUST ME</h2>
+    <div class="trust-grid">
+      <article class="trust-card glass reveal"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 8.3-7 9.8-4.1-1.5-7-5.4-7-9.8V5.8z"/><path d="M9 11.8l2.1 2.1 4-4.2"/></svg></span><h3>Pay After Demo</h3><p>You pay nothing until you see and love your free demo. No advance, no risk.</p></article>
+      <article class="trust-card glass reveal"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Domain &amp; Hosting Guide</h3><p>I guide you to buy domain/hosting in your own name, so you fully own your website. No hidden charges from my side.</p></article>
+      <article class="trust-card glass reveal"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"/><path d="M20.4 3.6v4h-4"/></svg></span><h3>Revisions + 30-Day Support</h3><p>Revisions until the demo feels right, plus 30 days of free support after launch for small fixes and guidance.</p></article>
+      <article class="trust-card glass reveal"><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg></span><h3>24-Hour Response</h3><p>Message me on WhatsApp or email — I reply within 24 hours, usually much faster.</p></article>
+    </div>
+  </section>
+
   <!-- Pricing + FAQ -->
   <section class="section" id="faq">
     <p class="label reveal">PRICING &amp; FAQ</p>
@@ -348,6 +384,7 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.docum
       <article class="price-card glass reveal"><h3>Website Redesign</h3><p class="price">from <strong>$150</strong></p><p>Your old website rebuilt modern — better design, faster, mobile-first.</p><a class="btn btn-ghost" href="#demo">Start with free demo</a></article>
     </div>
     <p class="pricing-note reveal">Final price depends on pages and features — confirmed before work starts. <strong>Free demo first: no payment until you approve the demo.</strong></p>
+    <p class="pricing-trust reveal"><span aria-hidden="true">✓</span> No payment before demo approval &nbsp;•&nbsp; 30-day free support</p>
 
     <h3 class="faq-title reveal">Frequently asked questions</h3>
     <div class="faq-list" id="faqList">
@@ -358,7 +395,10 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.docum
       <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Do you work with clients outside Pakistan?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes — I work remotely with clients worldwide. WhatsApp and email keep everything simple across time zones.</p></div></div>
       <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Will my website work on mobile?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes. Every website is mobile-first, because most customers will open it on their phone. It is tested at phone, tablet and desktop sizes.</p></div></div>
       <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Can you redesign my existing website?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Yes — redesigns start from $150. Send me your current website link and I will show you a free demo of the new look first.</p></div></div>
-      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">What payment methods do you accept?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Payment details are confirmed with Saad directly before work starts, so we use the method that works best for your country.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">What payment methods do you accept?<span aria-hidden="true">+</span></button><div class="faq-body"><p>No payment before you approve the free demo. After approval, payment details are confirmed with Saad directly before work starts, so we use the method that works best for your country.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">Is domain and hosting included?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Domain and hosting are not included in my price — I guide you to buy them in your own name and pay the provider directly, so you fully own your website. No hidden charges from my side.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">How many revisions do I get, and is there support after launch?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Revisions continue until the demo feels right. After launch you also get 30 days of free support for small fixes and guidance.</p></div></div>
+      <div class="faq reveal"><button class="faq-head" aria-expanded="false" type="button">How fast do you reply?<span aria-hidden="true">+</span></button><div class="faq-body"><p>Message me on WhatsApp or email and I reply within 24 hours — usually much faster.</p></div></div>
     </div>
   </section>
 
@@ -469,12 +509,12 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.docum
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.4.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3C7.8 11.1 11.5 7.4 16 7.4s8.2 3.7 8.2 8.3-3.7 9.1-8.2 9.1zm4.5-6.7c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-2.2-1.1-3.6-2-5-4.4-.4-.6.4-.6 1-2.1.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.1 2.4 2.7 4.4 5.9 6 2 .9 2.6 1 3.5.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
-<script src="js/assets.js?v=anim1" defer></script>
-<script src="js/data.js?v=anim1" defer></script>
-<script src="js/app.js?v=anim1" defer></script>
-<script src="js/scroll.js?v=anim1" defer></script>
-<script src="js/mouse.js?v=anim1" defer></script>
-<script src="js/anim.js?v=anim1" defer></script>
+<script src="js/assets.js?v=trust1" defer></script>
+<script src="js/data.js?v=trust1" defer></script>
+<script src="js/app.js?v=trust1" defer></script>
+<script src="js/scroll.js?v=trust1" defer></script>
+<script src="js/mouse.js?v=trust1" defer></script>
+<script src="js/anim.js?v=trust1" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>

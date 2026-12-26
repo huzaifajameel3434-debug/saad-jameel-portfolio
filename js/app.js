@@ -25,7 +25,7 @@
     var label = cv.textContent;
     cv.textContent = "Preparing CV…";
     var sc = document.createElement("script");
-    sc.src = "js/assets-cv.js?v=anim1";
+    sc.src = "js/assets-cv.js?v=trust1";
     sc.onload = function () {
       cvLoading = false;
       cv.textContent = label;
@@ -129,7 +129,7 @@
     if (window.ASSETS.ecorce) { fillProjectImages(); return; }
     projectAssetsLoading = true;
     var sc = document.createElement("script");
-    sc.src = "js/assets-projects.js?v=anim1";
+    sc.src = "js/assets-projects.js?v=trust1";
     sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
     sc.onerror = function () { projectAssetsLoading = false; };
     document.body.appendChild(sc);
@@ -455,7 +455,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=anim1";
+      sc.src = "js/video.js?v=trust1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;

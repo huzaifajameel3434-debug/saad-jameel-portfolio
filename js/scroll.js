@@ -66,7 +66,7 @@
 
   /* ---------- Stagger groups ---------- */
   $$(".demo-steps li, .facts li").forEach(function (el) { el.classList.add("reveal"); });
-  [".process-card", ".price-card", ".faq", ".service", ".project", ".guarantee-card",
+  [".process-card", ".price-card", ".faq", ".service", ".project", ".guarantee-card", ".trust-card",
    ".demo-steps li", ".facts li"].forEach(function (sel) {
     var byParent = new Map();
     $$(sel).forEach(function (el) {
