@@ -76,3 +76,16 @@ no build command, output directory = repo root. `vercel.json` handles clean URLs
 - Email: saadjameel2208@gmail.com
 - WhatsApp: +92 327 7377973
 - Fiverr: https://www.fiverr.com/mrwebdevvv
+
+## Speed, SEO & analytics
+
+- Initial JS only carries the hero photo; project screenshots
+  (`js/assets-projects.js`) load when Featured Work nears the viewport and the
+  CV (`js/assets-cv.js`) loads only on Download CV click. Intro video stays lazy.
+- SEO: canonical URL, Open Graph/Twitter meta, JSON-LD (Person,
+  ProfessionalService, FAQPage), `robots.txt` (admin disallowed) and
+  `sitemap.xml`. No `og:image` yet — add a real `og-image.jpg` file to the repo
+  and reference it when binary uploads are available.
+- Analytics: Vercel Web Analytics + Speed Insights scripts are included, but
+  they only collect data after enabling **Analytics** (and Speed Insights) in
+  the Vercel project dashboard. No other trackers.

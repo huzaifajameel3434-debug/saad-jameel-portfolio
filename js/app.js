@@ -15,8 +15,32 @@
   $("#aboutText2").textContent = S.aboutText2;
   $("#contactText").textContent = S.contactText;
   $("#aboutImg").src = window.ASSETS.photo;
-  var cv = $("#cvBtn");
-  cv.href = window.ASSETS.cv;
+  /* CV PDF (~150KB) loads only on Download CV click, not on first paint */
+  var cv = $("#cvBtn"), cvLoading = false;
+  cv.addEventListener("click", function (e) {
+    if (window.ASSETS.cv) { cv.href = window.ASSETS.cv; return; }
+    e.preventDefault();
+    if (cvLoading) return;
+    cvLoading = true;
+    var label = cv.textContent;
+    cv.textContent = "Preparing CV…";
+    var sc = document.createElement("script");
+    sc.src = "js/assets-cv.js?v=upg1";
+    sc.onload = function () {
+      cvLoading = false;
+      cv.textContent = label;
+      if (window.ASSETS.cv) {
+        var a = document.createElement("a");
+        a.href = window.ASSETS.cv;
+        a.download = "Saad-Jameel-CV.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    };
+    sc.onerror = function () { cvLoading = false; cv.textContent = "CV couldn't load — tap to retry"; };
+    document.body.appendChild(sc);
+  });
 
   var socialLinks = [
     ["Fiverr", S.fiverr], ["Instagram", S.instagram], ["WhatsApp", S.whatsapp],
@@ -67,8 +91,11 @@
       "<h4>The challenge</h4><p>" + esc(p.caseStudy.challenge) + "</p>" +
       "<h4>What I built</h4><p>" + esc(p.caseStudy.built) + "</p>" +
       "<h4>Result</h4><p>" + esc(p.caseStudy.result) + "</p></div>" : "";
+    var imgTag = img
+      ? '<img src="' + img + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy" decoding="async">'
+      : '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-image-key="' + esc(p.imageKey || "") + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy" decoding="async">';
     return '<article class="project reveal in" data-cat="' + esc(p.category) + '">' +
-      '<div class="project-img"><img src="' + img + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy"></div>' +
+      '<div class="project-img">' + imgTag + "</div>" +
       "<div><p class=\"project-cat\">" + esc(p.category) + "</p>" +
       "<h3>" + esc(p.title) + (p.accent ? " <em>" + esc(p.accent) + "</em>" : "") + "</h3>" +
       "<p>" + esc(p.description) + "</p>" +
@@ -82,6 +109,35 @@
     $("#projectEmpty").hidden = list.length > 0;
   }
   renderProjects("All");
+  /* Project screenshots (~209KB) load only when Featured Work nears the viewport */
+  var projectAssetsLoading = false;
+  function fillProjectImages() {
+    $$("#projectList img[data-image-key]").forEach(function (im) {
+      var src = window.ASSETS[im.getAttribute("data-image-key")];
+      if (src) { im.src = src; im.removeAttribute("data-image-key"); }
+    });
+  }
+  function loadProjectAssets() {
+    if (projectAssetsLoading) return;
+    if (window.ASSETS.ecorce) { fillProjectImages(); return; }
+    projectAssetsLoading = true;
+    var sc = document.createElement("script");
+    sc.src = "js/assets-projects.js?v=upg1";
+    sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
+    sc.onerror = function () { projectAssetsLoading = false; };
+    document.body.appendChild(sc);
+  }
+  if ("IntersectionObserver" in window) {
+    var projectIO = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) {
+        projectIO.disconnect();
+        loadProjectAssets();
+      }
+    }, { rootMargin: "600px 0px" });
+    projectIO.observe($("#projects"));
+  } else {
+    loadProjectAssets();
+  }
   $("#projectList").addEventListener("click", function (e) {
     var t = e.target.closest(".case-toggle");
     if (!t) return;
@@ -355,7 +411,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=46s2";
+      sc.src = "js/video.js?v=upg1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;
