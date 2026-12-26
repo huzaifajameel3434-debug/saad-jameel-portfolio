@@ -355,7 +355,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js";
+      sc.src = "js/video.js?v=46s2";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;
