@@ -1,11 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 6 (2026-12-27): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour — and services
+   DATA_VERSION 7 (2026-12-27): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Mediowe — and services
    are only Business Websites, E-commerce Stores and Website Redesign.
    Older saved project/service lists are migrated away, while settings/
    skills/testimonials and inquiries are preserved. */
-window.DATA_VERSION = 6;
+window.DATA_VERSION = 7;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -95,6 +95,22 @@ window.DEFAULT_DATA = {
       image: "",
       live: "https://velvet-pour-website.vercel.app",
       github: "https://github.com/huzaifajameel3434-debug/velvet-pour-website"
+    },
+    {
+      title: "Mediowe",
+      accent: "Medical Clinic",
+      category: "Development",
+      description: "A premium medical clinic website — ECG heartbeat preloader, specialty tabs for dentistry, cardiology, pediatrics and joints, doctor profiles, a live appointment board and an online booking form.",
+      caseStudy: {
+        challenge: "A clinic needed to feel trustworthy and calm online, while making it effortless to find a doctor and book a visit.",
+        built: "An ivory and royal-blue experience: ECG preloader, \"Healthcare You Can Trust\" hero with stats, a dark well-being panel with health tracking and smart diagnostics, auto-playing specialty tabs, four doctor profiles, a \"See Someone Sooner\" appointment board, services, booking form with confirmation and FAQ.",
+        result: "Live on Vercel, mobile-friendly, with booking that preselects the doctor, specialty and time slot."
+      },
+      tags: ["Clinic Website", "Online Booking", "Animation", "Responsive"],
+      imageKey: "mediowe",
+      image: "",
+      live: "https://mediowe-medical-clinic.vercel.app",
+      github: "https://github.com/huzaifajameel3434-debug/mediowe-medical-clinic"
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.
