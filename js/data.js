@@ -1,11 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 5 (2026-12-26): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym + POSTURA — and services are only
-   Business Websites, E-commerce Stores and Website Redesign. Older saved
-   project/service lists are migrated away, while settings/skills/
-   testimonials and inquiries are preserved. Admin additions on v5 survive. */
-window.DATA_VERSION = 5;
+   DATA_VERSION 6 (2026-12-27): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour — and services
+   are only Business Websites, E-commerce Stores and Website Redesign.
+   Older saved project/service lists are migrated away, while settings/
+   skills/testimonials and inquiries are preserved. */
+window.DATA_VERSION = 6;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -79,6 +79,22 @@ window.DEFAULT_DATA = {
       image: "",
       live: "https://getpostura.vercel.app/",
       github: ""
+    },
+    {
+      title: "Velvet Pour",
+      accent: "Matcha & Coffee",
+      category: "Development",
+      description: "A matcha and coffee club website — full-screen drink slider with liquid splash transitions, giant flavour typography, floating splash glasses, menu, ritual, ingredients, a drink quiz, gallery and FAQ.",
+      caseStudy: {
+        challenge: "A café menu needed to feel as layered and colourful as the drinks themselves, not a plain list.",
+        built: "Eight signature pours in a full-screen slider: each drink floods the screen with its own liquid colour splash, giant MATCHA / BERRY / MOCHA typography behind a floating splash glass, plus menu cards, story, ritual steps, ingredients, a Find Your Pour quiz, gallery and FAQ.",
+        result: "Live on Vercel, drag/swipe friendly and mobile-responsive."
+      },
+      tags: ["Café Website", "Drink Slider", "Animation", "Responsive"],
+      imageKey: "velvet",
+      image: "",
+      live: "https://velvet-pour-website.vercel.app",
+      github: "https://github.com/huzaifajameel3434-debug/velvet-pour-website"
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.
