@@ -549,6 +549,11 @@ html[data-theme="light"] .burger span{background:#1c1917}
 }
 
 /* Hero / about / stack */
+/* Soft warm backdrop so the ink portrait has depth on ivory */
+.hero-stage::before{content:"";position:absolute;inset:-6% -14%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(closest-side,rgba(233,201,164,.55),rgba(233,201,164,.22) 55%,transparent 72%)}
+html[data-theme="light"] .hero-stage::before{opacity:1}
+#portrait{position:relative;z-index:1}
 html[data-theme="light"] .hero-role{color:#44403c}
 html[data-theme="light"] .socials a:hover{color:#1c1917}
 html[data-theme="light"] .about-photo figcaption{background:#fff;color:var(--muted)}

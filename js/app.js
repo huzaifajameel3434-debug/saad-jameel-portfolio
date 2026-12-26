@@ -207,12 +207,34 @@
       var octx = off.getContext("2d");
       octx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, off.width, off.height);
       var px = octx.getImageData(0, 0, off.width, off.height).data;
+      /* Luminance grid first: light mode needs a locally-averaged tone so
+         bright hair strands surrounded by dark hair don't punch white
+         holes in the silhouette (the washed-out light portrait bug). */
+      var gw = off.width, gh = off.height, lums = new Float32Array(gw * gh);
+      for (var gi = 0; gi < gw * gh; gi++) {
+        var gp = gi * 4;
+        lums[gi] = (px[gp] * .299 + px[gp + 1] * .587 + px[gp + 2] * .114) / 255;
+      }
       particles = [];
-      for (var y = 0; y < off.height; y++) {
-        for (var x = 0; x < off.width; x++) {
-          var i = (y * off.width + x) * 4;
-          var lum = (px[i] * .299 + px[i + 1] * .587 + px[i + 2] * .114) / 255;
-          if (lum < 0.09) continue; /* skip black background */
+      for (var y = 0; y < gh; y++) {
+        for (var x = 0; x < gw; x++) {
+          var lum = lums[y * gw + x];
+          /* Photo background is near-black (lum ~0.02); 0.05 keeps the
+             dark hair/shirt mass that 0.09 used to cut away, without
+             pulling in background gradient speckles. Dark mode still
+             only draws lum >= 0.09, exactly as before. */
+          if (lum < 0.05) continue;
+          var sum = 0, cnt = 0;
+          for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+            var nx = x + dx, ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+            sum += lums[ny * gw + nx]; cnt++;
+          }
+          var tone = 0.65 * (sum / cnt) + 0.35 * lum;
+          /* Halftone ink curve: skin (tone ~0.65) stays a light stipple,
+             eyes/brows/shadow (tone ~0.2-0.35) go strong, hair/shirt
+             (tone < 0.15) near-solid. Precomputed for the render loop. */
+          var ink = Math.pow(Math.max(0, Math.min(1, (0.90 - tone) / 0.865)), 1.35);
           var hx = ox + x * step, hy = oy + y * step;
           particles.push({
             hx: hx, hy: hy,
@@ -220,7 +242,10 @@
             vx: 0, vy: 0,
             r: (0.55 + lum * 1.5) * (W < 480 ? .85 : 1),
             a: 0.25 + lum * 0.75,
-            warm: lum > 0.62
+            warm: lum > 0.62,
+            lum: lum,
+            lr: step * (0.11 + 0.40 * Math.sqrt(ink)),
+            la: 0.30 + 0.68 * ink
           });
         }
       }
@@ -263,12 +288,13 @@
         p.vx *= 0.86; p.vy *= 0.86;
         p.x += p.vx; p.y += p.vy;
         if (lightPortrait) {
-          /* Ink on ivory: dark photo areas (hair/shadow) draw strongest */
-          var lum = Math.max(0, Math.min(1, (p.a - 0.25) / 0.75));
-          ctx.globalAlpha = (0.18 + (1 - lum) * 0.82) * (1 - disperse * 0.75);
-          ctx.fillStyle = p.warm ? "#44403c" : "#1c1917";
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.25 - lum * 0.55), 0, 7); ctx.fill();
-        } else {
+          /* Ink halftone on ivory: radius/alpha precomputed from the
+             gamma ink curve in build() — face features read clearly,
+             hair/shirt form a solid silhouette, skin stays light. */
+          ctx.globalAlpha = p.la * (1 - disperse * 0.75);
+          ctx.fillStyle = "#1c1917";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.lr, 0, 7); ctx.fill();
+        } else if (p.lum >= 0.09) { /* dark mode unchanged: same set as before */
           ctx.globalAlpha = p.a * (1 - disperse * 0.75);
           ctx.fillStyle = p.warm ? "#ffffff" : "#b9c8de";
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
