@@ -21,10 +21,26 @@
     syncToggle();
     toggle.addEventListener("click", function () {
       var next = currentTheme() === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("portfolioTheme", next); } catch (e) {}
-      syncToggle();
-      document.dispatchEvent(new CustomEvent("portfolio-theme", { detail: { theme: next } }));
+      function apply() {
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("portfolioTheme", next); } catch (e) {}
+        syncToggle();
+        document.dispatchEvent(new CustomEvent("portfolio-theme", { detail: { theme: next } }));
+      }
+      /* Circle reveal from the toggle via View Transitions; instant
+         switch where unsupported or reduced-motion is preferred. */
+      if (reduced || !document.startViewTransition) { apply(); return; }
+      var r = toggle.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var transition = document.startViewTransition(apply);
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)",
+                       "circle(" + radius + "px at " + x + "px " + y + "px)"] },
+          { duration: 650, easing: "cubic-bezier(.16,1,.3,1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(function () { /* transition skipped: theme already applied */ });
     });
   }
 

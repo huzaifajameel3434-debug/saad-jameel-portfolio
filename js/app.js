@@ -25,7 +25,7 @@
     var label = cv.textContent;
     cv.textContent = "Preparing CV…";
     var sc = document.createElement("script");
-    sc.src = "js/assets-cv.js?v=polish1";
+    sc.src = "js/assets-cv.js?v=anim1";
     sc.onload = function () {
       cvLoading = false;
       cv.textContent = label;
@@ -101,7 +101,7 @@
     var overlay = p.live
       ? '<a class="project-overlay" href="' + esc(p.live) + '" target="_blank" rel="noopener" aria-label="View ' + esc(p.title) + ' live website"><span class="overlay-pill">View Live ↗</span></a>'
       : '<a class="project-overlay" href="' + esc(S.whatsapp) + '?text=' + encodeURIComponent("Hi Saad, can I see the " + p.title + " demo?") + '" target="_blank" rel="noopener" aria-label="Ask for the ' + esc(p.title) + ' demo on WhatsApp"><span class="overlay-pill">Ask for demo ↗</span></a>';
-    return '<article class="project reveal in" data-cat="' + esc(p.category) + '">' +
+    return '<article class="project reveal in" data-cat="' + esc(p.category) + '" data-title="' + esc(p.title) + '">' +
       '<div class="project-img">' + frameBar + imgTag + overlay + "</div>" +
       "<div><p class=\"project-cat\">" + esc(p.category) + "</p>" +
       "<h3>" + esc(p.title) + (p.accent ? " <em>" + esc(p.accent) + "</em>" : "") + "</h3>" +
@@ -129,7 +129,7 @@
     if (window.ASSETS.ecorce) { fillProjectImages(); return; }
     projectAssetsLoading = true;
     var sc = document.createElement("script");
-    sc.src = "js/assets-projects.js?v=polish1";
+    sc.src = "js/assets-projects.js?v=anim1";
     sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
     sc.onerror = function () { projectAssetsLoading = false; };
     document.body.appendChild(sc);
@@ -157,7 +157,35 @@
     chip.addEventListener("click", function () {
       $$(".chip[data-filter]").forEach(function (c) { c.classList.remove("active"); c.setAttribute("aria-selected", "false"); });
       chip.classList.add("active"); chip.setAttribute("aria-selected", "true");
+      /* FLIP: remember where each card is, re-render, then invert+play so
+         surviving cards glide to their new spot and new ones fade/scale in.
+         Falls back to the existing reveal replay when reduced-motion. */
+      var first = {};
+      if (!reduced) $$("#projectList .project").forEach(function (el) {
+        first[el.getAttribute("data-title")] = el.getBoundingClientRect();
+      });
       renderProjects(chip.dataset.filter);
+      if (!reduced) {
+        $$("#projectList .project").forEach(function (el, i) {
+          var f = first[el.getAttribute("data-title")];
+          var l = el.getBoundingClientRect();
+          if (f && (Math.abs(f.top - l.top) > 2 || Math.abs(f.left - l.left) > 2)) {
+            el.animate([
+              { transform: "translate(" + (f.left - l.left) + "px," + (f.top - l.top) + "px)" },
+              { transform: "translate(0,0)" }
+            ], { duration: 620, easing: "cubic-bezier(.16,1,.3,1)", delay: i * 60 });
+          } else if (!f) {
+            el.animate([
+              { opacity: 0, transform: "translateY(26px) scale(.98)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" }
+            ], { duration: 560, easing: "cubic-bezier(.16,1,.3,1)", delay: i * 70, fill: "backwards" });
+          }
+        });
+        var empty = $("#projectEmpty");
+        if (!empty.hidden) empty.animate(
+          [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+          { duration: 450, easing: "ease-out" });
+      }
     });
   });
 
@@ -395,11 +423,16 @@
   })();
 
   /* ---------- FAQ accordion ---------- */
+  $$(".faq-body").forEach(function (body) {
+    var inner = document.createElement("div");
+    inner.className = "faq-inner";
+    while (body.firstChild) inner.appendChild(body.firstChild);
+    body.appendChild(inner);
+  });
   $$(".faq-head").forEach(function (head) {
     head.addEventListener("click", function () {
-      var box = head.parentElement, body = $(".faq-body", box), open = box.classList.toggle("open");
+      var box = head.parentElement, open = box.classList.toggle("open");
       head.setAttribute("aria-expanded", open);
-      body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
     });
   });
 
@@ -422,7 +455,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=polish1";
+      sc.src = "js/video.js?v=anim1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;
@@ -502,7 +535,7 @@
         _subject: "FREE DEMO request — " + business,
         _template: "table", _captcha: "false"
       }).then(function () {
-        f.reset(); waLink(); ok.hidden = false;
+        f.reset(); waLink(); ok.hidden = false; if (window.portfolioCelebrate) window.portfolioCelebrate(ok);
       }).catch(function () {
         fallback.hidden = false;
         err.textContent = "Sending failed — your details are saved on this device, but please also tap WhatsApp below so I get it instantly.";
@@ -528,7 +561,7 @@
       _subject: "New portfolio inquiry — Saad Jameel Portfolio",
       _template: "table", _captcha: "false"
     }).then(function () {
-      f.reset(); ok.hidden = false;
+      f.reset(); ok.hidden = false; if (window.portfolioCelebrate) window.portfolioCelebrate(ok);
     }).catch(function () {
       fallback.hidden = false;
       err.textContent = "Sending failed — please use WhatsApp or email below so your message reaches me.";
