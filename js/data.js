@@ -1,11 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 7 (2026-12-27): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Mediowe — and services
+   DATA_VERSION 8 (2026-12-27): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Mediowe + Bite Club — and services
    are only Business Websites, E-commerce Stores and Website Redesign.
    Older saved project/service lists are migrated away, while settings/
    skills/testimonials and inquiries are preserved. */
-window.DATA_VERSION = 7;
+window.DATA_VERSION = 8;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -111,6 +111,22 @@ window.DEFAULT_DATA = {
       image: "",
       live: "https://mediowe-medical-clinic.vercel.app",
       github: "https://github.com/huzaifajameel3434-debug/mediowe-medical-clinic"
+    },
+    {
+      title: "Bite Club",
+      accent: "Food",
+      category: "Development",
+      description: "A bold fast-food website — full-screen slider for pizza, burger, nuggets, fries and shake with giant typography, floating food, colour-flood transitions, menu, combos, a craving quiz, gallery, FAQ and a working cart.",
+      caseStudy: {
+        challenge: "A fast-food menu needed to hit as hard as the cravings — bold colour, huge food, zero boring list energy.",
+        built: "Five full-screen slides, each flooding the screen with its own colour: giant PIZZA / BURGER / CRUNCH / FRIES / SHAKE typography behind floating food cutouts and ingredients, swipe and drag controls, colour menu cards, combo deals, story, ingredients, a Find Your Bite quiz, gallery, FAQ and a cart drawer with fly-to-cart animation.",
+        result: "Live on Vercel, mobile-responsive, with add-to-cart, quantity and totals working end to end."
+      },
+      tags: ["Restaurant Website", "Food Slider", "Cart", "Responsive"],
+      imageKey: "biteclub",
+      image: "",
+      live: "https://bite-club-website-seven.vercel.app",
+      github: "https://github.com/huzaifajameel3434-debug/bite-club-website"
     }
   ],
   /* Real client testimonials only — add via admin when a client gives a review.
