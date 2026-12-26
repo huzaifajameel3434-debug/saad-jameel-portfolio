@@ -25,7 +25,7 @@
     var label = cv.textContent;
     cv.textContent = "Preparing CV…";
     var sc = document.createElement("script");
-    sc.src = "js/assets-cv.js?v=upg1";
+    sc.src = "js/assets-cv.js?v=polish1";
     sc.onload = function () {
       cvLoading = false;
       cv.textContent = label;
@@ -94,8 +94,15 @@
     var imgTag = img
       ? '<img src="' + img + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy" decoding="async">'
       : '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-image-key="' + esc(p.imageKey || "") + '" alt="' + esc(p.title) + ' website screenshot" loading="lazy" decoding="async">';
+    var domain = "";
+    try { domain = p.live ? new URL(p.live).hostname : ""; } catch (e) { domain = ""; }
+    var frameBar = '<div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span>' +
+      '<span class="browser-url">' + esc(domain || "demo on request") + "</span></div>";
+    var overlay = p.live
+      ? '<a class="project-overlay" href="' + esc(p.live) + '" target="_blank" rel="noopener" aria-label="View ' + esc(p.title) + ' live website"><span class="overlay-pill">View Live ↗</span></a>'
+      : '<a class="project-overlay" href="' + esc(S.whatsapp) + '?text=' + encodeURIComponent("Hi Saad, can I see the " + p.title + " demo?") + '" target="_blank" rel="noopener" aria-label="Ask for the ' + esc(p.title) + ' demo on WhatsApp"><span class="overlay-pill">Ask for demo ↗</span></a>';
     return '<article class="project reveal in" data-cat="' + esc(p.category) + '">' +
-      '<div class="project-img">' + imgTag + "</div>" +
+      '<div class="project-img">' + frameBar + imgTag + overlay + "</div>" +
       "<div><p class=\"project-cat\">" + esc(p.category) + "</p>" +
       "<h3>" + esc(p.title) + (p.accent ? " <em>" + esc(p.accent) + "</em>" : "") + "</h3>" +
       "<p>" + esc(p.description) + "</p>" +
@@ -122,7 +129,7 @@
     if (window.ASSETS.ecorce) { fillProjectImages(); return; }
     projectAssetsLoading = true;
     var sc = document.createElement("script");
-    sc.src = "js/assets-projects.js?v=upg1";
+    sc.src = "js/assets-projects.js?v=polish1";
     sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
     sc.onerror = function () { projectAssetsLoading = false; };
     document.body.appendChild(sc);
@@ -366,13 +373,17 @@
   (function testimonials() {
     var list = (data.testimonials || []).filter(function (t) { return t && t.quote && t.name; });
     var box = $("#testimonialList");
+    var reviewsSec = $("#reviews"), guaranteeSec = $("#guarantee");
     if (!list.length) {
-      box.innerHTML = '<div class="glass testimonial-empty reveal in">' +
-        "<h3>New portfolio — first client reviews coming soon.</h3>" +
-        "<p>No fake reviews here. Be the first to work with me: start with a free demo and judge the work yourself.</p>" +
-        '<a class="btn btn-red" href="#demo">Get my free demo</a></div>';
+      /* No real reviews yet: hide CLIENT WORDS, show the guarantee strip.
+         Adding a testimonial in admin brings CLIENT WORDS back automatically. */
+      if (reviewsSec) reviewsSec.hidden = true;
+      if (guaranteeSec) guaranteeSec.hidden = false;
+      box.innerHTML = "";
       return;
     }
+    if (reviewsSec) reviewsSec.hidden = false;
+    if (guaranteeSec) guaranteeSec.hidden = true;
     box.innerHTML = '<div class="testimonial-grid">' + list.map(function (t) {
       var stars = "";
       var rating = Math.max(0, Math.min(5, Math.round(+t.rating || 5)));
@@ -411,7 +422,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=upg1";
+      sc.src = "js/video.js?v=polish1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;

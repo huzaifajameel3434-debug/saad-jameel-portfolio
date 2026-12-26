@@ -595,3 +595,157 @@ html[data-theme="light"] #game{background:#fffaf2}
 /* Admin (saved theme respected) */
 html[data-theme="light"] .note{color:#9a3412}
 html[data-theme="light"] .saved{color:#15803d}
+
+/* ---------- 10/10 design polish ---------- */
+section[hidden]{display:none!important}
+
+/* 4. Section header rhythm: eyebrow label + line, uniform spacing */
+.section{padding:6.5rem 1.4rem 2.5rem}
+.giant{margin:.55rem 0 2.8rem}
+.label{display:flex;align-items:center;gap:.95rem}
+.label::before{content:"";width:36px;height:2px;flex:none;border-radius:2px;
+  background:linear-gradient(92deg,var(--orange),var(--red))}
+.label.small::before{width:22px}
+#services .label,#faq .label{flex-direction:row-reverse}
+.contact .pill{margin-bottom:.4rem}
+
+/* 1. Hero composition: face clear above PORTFOLIO, CTA hierarchy */
+.hero{padding:7rem 1.2rem 3.2rem}
+.hero .pill{margin-bottom:.6rem}
+.hero-stage{margin-top:.2rem}
+#portrait{height:min(52svh,500px)}
+.hero-title{margin-top:-.30em}
+.hero-role{margin-top:.85rem}
+.hero-sub{margin-top:1.15rem}
+.hero-cta{align-items:center}
+.btn-primary{padding:1rem 2.3rem;font-size:1.02rem;box-shadow:0 14px 36px rgba(255,59,31,.32)}
+.btn-primary:hover{box-shadow:0 18px 44px rgba(255,59,31,.45)}
+.socials{margin-top:1.6rem}
+
+/* 2. Free Demo Guarantee strip */
+.guarantee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.guarantee-card{padding:1.9rem 1.6rem;position:relative;overflow:hidden}
+.guarantee-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(92deg,var(--orange),var(--red))}
+.guarantee-check{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(92deg,var(--orange),var(--red));color:#fff;font-size:1.25rem;font-weight:700;
+  box-shadow:0 10px 26px rgba(255,59,31,.35);margin-bottom:1.1rem}
+.guarantee-card h3{font-family:var(--font-h);font-size:1.22rem;margin-bottom:.55rem}
+.guarantee-card p{color:var(--muted);font-size:.95rem;margin:0}
+.guarantee-cta{text-align:center;margin-top:2.4rem}
+
+/* 3. Project browser-frame mockup + View Live overlay */
+.project-img{position:relative;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease}
+.project:hover .project-img{transform:translateY(-6px);box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.browser-bar{display:flex;align-items:center;gap:.9rem;padding:.62rem .95rem;
+  background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.browser-dots{display:inline-flex;gap:.42rem;flex:none}
+.browser-dots i{width:11px;height:11px;border-radius:50%;background:#3f3f46}
+.browser-dots i:first-child{background:#ff5f57}
+.browser-dots i:nth-child(2){background:#febc2e}
+.browser-dots i:nth-child(3){background:#28c840}
+.browser-url{flex:1;min-width:0;text-align:center;font-size:.78rem;color:var(--muted);
+  background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:999px;
+  padding:.28rem 1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-overlay{position:absolute;inset:0;top:41px;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;background:linear-gradient(180deg,rgba(5,5,5,0),rgba(5,5,5,.42));
+  opacity:0;transition:opacity .35s ease;z-index:2}
+.overlay-pill{background:linear-gradient(92deg,var(--orange),var(--red));color:#fff;font-weight:600;
+  font-size:.95rem;padding:.8rem 1.7rem;border-radius:999px;box-shadow:0 14px 36px rgba(255,59,31,.45);
+  transform:translateY(10px) scale(.96);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.project:hover .project-overlay,.project-overlay:focus-visible{opacity:1}
+.project:hover .overlay-pill,.project-overlay:focus-visible .overlay-pill{transform:none}
+html.js-anim .project:hover .project-img img{transform:translateY(var(--py,0px)) scale(1.23)}
+
+/* 5. Services hover sweep (fine pointers only, no stuck touch hover) */
+@media (hover:hover) and (pointer:fine){
+  .service-head{position:relative;overflow:hidden;isolation:isolate}
+  .service-head::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(92deg,rgba(255,59,31,.16),rgba(255,122,26,.05) 55%,transparent);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+  .service-head:hover::before,.service.open .service-head::before{transform:scaleX(1)}
+  .service-head:hover{padding-left:1.4rem;background:transparent}
+  .service-title{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  .service-head:hover .service-title{transform:translateX(10px)}
+  .service-num{transition:color .3s}
+  .service-head:hover .service-num{color:var(--orange)}
+  .service-head:hover .service-arrow{transform:translate(5px,-5px)}
+  .service.open .service-head:hover .service-arrow{transform:rotate(45deg) translate(3px,-3px)}
+}
+
+/* 6. Pricing: Most Popular e-commerce card */
+.pricing-grid{margin-top:1rem}
+.price-card.popular{position:relative;border-color:rgba(255,59,31,.55);
+  box-shadow:0 24px 60px rgba(255,59,31,.20)}
+.popular-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(92deg,var(--orange),var(--red));color:#fff;font-size:.74rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;padding:.42rem 1.05rem;border-radius:999px;
+  box-shadow:0 10px 26px rgba(255,59,31,.4);z-index:2}
+@media (min-width:861px){
+  .price-card.popular{transform:translateY(-12px) scale(1.03)}
+  html.js-anim .pricing-grid .price-card.popular.reveal.in{transform:translateY(-12px) scale(1.03)}
+  .price-card.popular .btn{background:linear-gradient(92deg,var(--orange),var(--red));color:#fff;border-color:transparent}
+}
+
+/* 7. Footer finale marquee + columns */
+.footer-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:1.1rem 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.footer-marquee-track{display:flex;width:max-content;animation:scrollX 30s linear infinite}
+.footer-marquee-track span{font-family:var(--font-h);font-weight:700;white-space:nowrap;
+  font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1.05;letter-spacing:.01em;color:rgba(255,255,255,.16)}
+.footer-marquee-track em{font-style:normal;color:var(--red);opacity:.75}
+footer{display:block;max-width:1180px;padding:3.2rem 1.6rem 2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.6rem;margin-bottom:2.6rem}
+.footer-brand p{color:var(--muted);max-width:340px;margin-top:.9rem;font-size:.95rem}
+.footer-col{display:flex;flex-direction:column;gap:.55rem}
+.footer-col h3{font-family:var(--font-h);font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--text);margin-bottom:.7rem}
+.footer-col a{color:var(--muted);display:inline-flex;align-items:center;min-height:32px;transition:color .25s,transform .25s}
+.footer-col a:hover{color:var(--red);transform:translateX(4px)}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:1.6rem}
+
+/* 9. Light mode polish for new + existing elements */
+html[data-theme="light"] .browser-bar{background:rgba(255,255,255,.75)}
+html[data-theme="light"] .browser-url{background:rgba(250,246,239,.9)}
+html[data-theme="light"] .project:hover .project-img{box-shadow:0 34px 74px rgba(87,64,35,.26)}
+html[data-theme="light"] .guarantee-card,html[data-theme="light"] .price-card.popular{
+  box-shadow:0 22px 50px rgba(87,64,35,.14)}
+html[data-theme="light"] .price-card.popular{border-color:rgba(255,59,31,.5);
+  box-shadow:0 26px 56px rgba(255,59,31,.16)}
+html[data-theme="light"] .footer-marquee-track span{color:rgba(28,25,23,.16)}
+html[data-theme="light"] .glass{border-color:rgba(28,25,23,.10)}
+html[data-theme="light"] .faq-head:hover,html[data-theme="light"] .service-head:hover{color:#0c0a09}
+html[data-theme="light"] .chip,html[data-theme="light"] .socials a{background:rgba(255,255,255,.55)}
+html[data-theme="light"] .chip.active{background:var(--red)}
+html[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.5)}
+
+/* 10. Mobile spacing rhythm + consistent tap targets */
+@media (max-width:860px){
+  .section{padding:4.8rem 1.15rem 1.6rem}
+  .giant{margin:.5rem 0 2.1rem}
+  .hero{padding:6.2rem 1.05rem 2.8rem}
+  #portrait{height:min(45svh,420px)}
+  .hero-title{margin-top:-.20em}
+  .hero-cta .btn{min-height:56px}
+  .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+  .guarantee-grid{grid-template-columns:1fr;gap:1rem}
+  .guarantee-card{padding:1.5rem 1.3rem}
+  .guarantee-cta .btn{width:100%;max-width:440px}
+  .browser-bar{padding:.55rem .8rem;gap:.7rem}
+  .browser-url{font-size:.72rem;text-align:left}
+  .project-overlay{top:37px}
+  .price-card.popular{margin-top:.8rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.9rem;margin-bottom:2rem}
+  .footer-col a{min-height:44px}
+  .footer-bottom{flex-direction:column;gap:.4rem}
+  footer{padding:2.4rem 1.15rem calc(6.8rem + env(safe-area-inset-bottom))}
+}
+@media (max-width:480px){
+  #portrait{height:min(42svh,380px)}
+  .hero-title{margin-top:-.16em}
+}
+@media (prefers-reduced-motion:reduce){
+  .footer-marquee-track{animation:none}
+  .project-img,.overlay-pill,.service-title{transition:none!important}
+}

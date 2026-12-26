@@ -66,7 +66,7 @@
 
   /* ---------- Stagger groups ---------- */
   $$(".demo-steps li, .facts li").forEach(function (el) { el.classList.add("reveal"); });
-  [".process-card", ".price-card", ".faq", ".service", ".project",
+  [".process-card", ".price-card", ".faq", ".service", ".project", ".guarantee-card",
    ".demo-steps li", ".facts li"].forEach(function (sel) {
     var byParent = new Map();
     $$(sel).forEach(function (el) {
@@ -228,4 +228,60 @@
     requestTick();
   }, { passive: true });
   requestTick();
+
+  /* ---------- Smooth inertia scroll (desktop fine-pointer only) ----------
+     Wheel-delta lerp via rAF + instant scrollTo: no transform/virtual
+     scroll, so fixed nav, progress bar, reveals and parallax (all driven
+     by real scroll events) keep working. Native scroll is untouched for
+     touch, keyboard, scrollbar drag, anchor links, typing in form fields,
+     the game shell, open mobile menu and the intro overlay. */
+  (function inertia() {
+    var fine = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+    if (!fine) return;
+    var target = window.scrollY, current = window.scrollY, raf = null;
+    function maxY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+    function sync() { stop(); target = current = window.scrollY; }
+    function frame() {
+      raf = null;
+      var diff = target - current;
+      if (Math.abs(diff) < 0.6) {
+        current = target;
+        window.scrollTo({ top: current, behavior: "instant" });
+        return;
+      }
+      current += diff * 0.11;
+      window.scrollTo({ top: current, behavior: "instant" });
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.metaKey) return; /* pinch/ctrl zoom stays native */
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* horizontal scroll stays native */
+      var t = e.target;
+      if (t && t.closest && t.closest(".game-shell, input, textarea, select, [contenteditable]")) { sync(); return; }
+      var ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) { sync(); return; }
+      if (document.body.classList.contains("menu-open") || document.getElementById("intro")) { sync(); return; }
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 16;              /* lines -> px */
+      else if (e.deltaMode === 2) delta *= window.innerHeight; /* pages */
+      delta = clamp(delta, -260, 260);
+      if (!raf) { current = window.scrollY; target = current; }
+      target = clamp(target + delta, 0, maxY());
+      e.preventDefault();
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: false });
+    /* Anything that scrolls natively re-syncs the lerp origin */
+    window.addEventListener("scroll", function () {
+      if (!raf) { target = current = window.scrollY; }
+    }, { passive: true });
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a) sync(); /* anchor smooth-scroll runs natively */
+    }, true);
+    window.addEventListener("keydown", function (e) {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) sync();
+    });
+    window.addEventListener("resize", sync, { passive: true });
+  })();
 })();
