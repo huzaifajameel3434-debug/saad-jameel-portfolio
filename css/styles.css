@@ -896,3 +896,33 @@ html[data-theme="light"] .trust-card{box-shadow:0 22px 50px rgba(87,64,35,.14)}
   .trust-card{transition:none!important}
   .trust-card:hover{transform:none}
 }
+
+/* ---------- Grow package: audit, booking modal, one-pager ---------- */
+.lead-form label{display:block;font-size:.85rem;font-weight:600;margin-bottom:1.1rem;text-align:left}
+.lead-form input,.lead-form select,.lead-form textarea{width:100%;margin-top:.45rem;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:.85rem 1rem;font-family:var(--font-b);font-size:.95rem;color-scheme:dark}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:none;border-color:var(--red)}
+.lead-form select option{background:#111;color:var(--text)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tz-note{color:var(--muted);font-size:.85rem;margin:-.4rem 0 1.1rem;text-align:left}
+.tz-note strong{color:var(--text)}
+.onepager-btn{margin-top:1.4rem;width:100%}
+.footer-link-btn{background:none;border:0;padding:0;font:inherit;color:var(--muted);display:inline-flex;align-items:center;min-height:32px;cursor:pointer;text-align:left;transition:color .25s,transform .25s}
+.footer-link-btn:hover{color:var(--red);transform:translateX(4px)}
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.modal-backdrop[hidden]{display:none}
+.modal{position:relative;width:min(520px,100%);max-height:92svh;overflow-y:auto;background:#0b0b0d;margin:auto}
+.modal h3{font-family:var(--font-h);font-size:1.45rem;line-height:1.25;margin:.6rem 0 1.4rem}
+.modal-close{position:absolute;top:.7rem;right:.9rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+body.modal-open{overflow:hidden}
+html[data-theme="light"] .lead-form input,html[data-theme="light"] .lead-form select,html[data-theme="light"] .lead-form textarea{background:#fff;border-color:rgba(28,25,23,.16);color:#1c1917;color-scheme:light}
+html[data-theme="light"] .lead-form select option{background:#fff;color:#1c1917}
+html[data-theme="light"] .modal{background:#fffdf8}
+html[data-theme="light"] .modal-backdrop{background:rgba(28,25,23,.45)}
+@media (max-width:860px){
+  .lead-form input,.lead-form select,.lead-form textarea{font-size:16px;min-height:52px;padding:.9rem 1rem}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .modal{padding:1.4rem 1.15rem}
+  .footer-link-btn{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.footer-link-btn{transition:none}}

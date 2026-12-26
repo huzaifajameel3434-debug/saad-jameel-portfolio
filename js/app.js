@@ -25,7 +25,7 @@
     var label = cv.textContent;
     cv.textContent = "Preparing CV…";
     var sc = document.createElement("script");
-    sc.src = "js/assets-cv.js?v=trust1";
+    sc.src = "js/assets-cv.js?v=grow1";
     sc.onload = function () {
       cvLoading = false;
       cv.textContent = label;
@@ -129,7 +129,7 @@
     if (window.ASSETS.ecorce) { fillProjectImages(); return; }
     projectAssetsLoading = true;
     var sc = document.createElement("script");
-    sc.src = "js/assets-projects.js?v=trust1";
+    sc.src = "js/assets-projects.js?v=grow1";
     sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
     sc.onerror = function () { projectAssetsLoading = false; };
     document.body.appendChild(sc);
@@ -455,7 +455,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=trust1";
+      sc.src = "js/video.js?v=grow1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;
@@ -567,6 +567,148 @@
       err.textContent = "Sending failed — please use WhatsApp or email below so your message reaches me.";
     }).finally(function () { setBusy(btn, false, "Send message"); });
   });
+
+
+  /* Free website audit form */
+  (function auditForm() {
+    var f = $("#auditForm");
+    if (!f) return;
+    var waBtn = $("#auditWhatsApp");
+    function waLink() {
+      var business = f.business.value.trim(), website = f.website.value.trim(), msg = f.message.value.trim();
+      var text = "Hi Saad, please audit my website for free." +
+        (business ? " Business: " + business + "." : "") +
+        (website ? " Website: " + website + "." : "") +
+        (msg ? " " + msg : "");
+      waBtn.href = S.whatsapp + "?text=" + encodeURIComponent(text);
+    }
+    ["input", "change"].forEach(function (ev) { f.addEventListener(ev, waLink); });
+    waLink();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var business = f.business.value.trim(), website = f.website.value.trim(),
+          contact = f.contact.value.trim(), msg = f.message.value.trim();
+      var err = $("#auditError"), ok = $("#auditOk"), fallback = $("#auditFallback"), btn = $("#auditSubmit");
+      ok.hidden = true; fallback.hidden = true;
+      var siteOk = /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(website);
+      var contactOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, "").length >= 7;
+      if (!business || !siteOk || !contactOk) {
+        err.textContent = "Please add your business name, a valid website link, and your WhatsApp or email.";
+        return;
+      }
+      err.textContent = "";
+      saveInquiry({ name: business, email: contact.indexOf("@") > -1 ? contact : "", whatsapp: contact.indexOf("@") > -1 ? "" : contact,
+        message: "FREE AUDIT request — " + website + (msg ? ": " + msg : ""), date: new Date().toISOString() });
+      setBusy(btn, true, "Send my free audit");
+      sendInquiry({
+        name: business, website: website, contact: contact,
+        message: msg || "(no extra message)",
+        _subject: "Free Website Audit request — Saad Jameel Portfolio",
+        _template: "table", _captcha: "false"
+      }).then(function () {
+        f.reset(); waLink(); ok.hidden = false; if (window.portfolioCelebrate) window.portfolioCelebrate(ok);
+      }).catch(function () {
+        fallback.hidden = false;
+        err.textContent = "Sending failed — your details are saved on this device, but please also tap WhatsApp below so I get it instantly.";
+      }).finally(function () { setBusy(btn, false, "Send my free audit"); });
+    });
+  })();
+
+  /* Book a free call: modal + form (no Calendly — Saad confirms on WhatsApp) */
+  (function bookCall() {
+    var modal = $("#bookModal"), f = $("#bookForm");
+    if (!modal || !f) return;
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    $("#bookTz").textContent = tz || "your local time";
+    var dateInput = f.date;
+    try { dateInput.min = new Date().toISOString().slice(0, 10); } catch (e) {}
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      var first = f.querySelector("input");
+      if (first) first.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    $$(".book-call-btn").forEach(function (b) { b.addEventListener("click", open); });
+    $("#bookClose").addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
+    var waBtn = $("#bookWhatsApp");
+    function waLink() {
+      var name = f.name.value.trim(), date = f.date.value, time = f.time.value, topic = f.topic.value;
+      var text = "Hi Saad, I want to book a free call." +
+        (name ? " I'm " + name + "." : "") +
+        " Topic: " + topic + "." +
+        (date ? " Preferred date: " + date + "." : "") +
+        (time ? " Time: " + time + (tz ? " (" + tz + ")" : "") + "." : "");
+      waBtn.href = S.whatsapp + "?text=" + encodeURIComponent(text);
+    }
+    ["input", "change"].forEach(function (ev) { f.addEventListener(ev, waLink); });
+    waLink();
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = f.name.value.trim(), whatsapp = f.whatsapp.value.trim(),
+          date = f.date.value, time = f.time.value, topic = f.topic.value;
+      var err = $("#bookError"), ok = $("#bookOk"), fallback = $("#bookFallback"), btn = $("#bookSubmit");
+      ok.hidden = true; fallback.hidden = true;
+      if (!name || whatsapp.replace(/\D/g, "").length < 7 || !date || !time) {
+        err.textContent = "Please add your name, WhatsApp number, and a preferred date and time.";
+        return;
+      }
+      err.textContent = "";
+      saveInquiry({ name: name, email: "", whatsapp: whatsapp,
+        message: "CALL BOOKING — " + topic + " on " + date + " at " + time + (tz ? " (" + tz + ")" : ""),
+        date: new Date().toISOString() });
+      setBusy(btn, true, "Request this call");
+      sendInquiry({
+        name: name, whatsapp: whatsapp, topic: topic,
+        preferred_date: date, preferred_time: time, timezone: tz || "(not detected)",
+        message: "Free call request: " + topic + " on " + date + " at " + time + (tz ? " (" + tz + ")" : ""),
+        _subject: "Call booking request — Saad Jameel Portfolio",
+        _template: "table", _captcha: "false"
+      }).then(function () {
+        f.reset(); waLink(); ok.hidden = false; if (window.portfolioCelebrate) window.portfolioCelebrate(ok);
+      }).catch(function () {
+        fallback.hidden = false;
+        err.textContent = "Sending failed — please tap WhatsApp below so your time is locked in.";
+      }).finally(function () { setBusy(btn, false, "Request this call"); });
+    });
+  })();
+
+  /* One-pager PDF: lazy-loads only on click, like the CV */
+  (function onePager() {
+    var btn = $("#onepagerBtn");
+    if (!btn) return;
+    var loading = false;
+    btn.addEventListener("click", function () {
+      if (window.ASSETS.onepager) { download(); return; }
+      if (loading) return;
+      loading = true;
+      var label = btn.textContent;
+      btn.textContent = "Preparing one-pager…";
+      var sc = document.createElement("script");
+      sc.src = "js/assets-onepager.js?v=grow1";
+      sc.onload = function () {
+        loading = false; btn.textContent = label;
+        if (window.ASSETS.onepager) download();
+      };
+      sc.onerror = function () { loading = false; btn.textContent = "Couldn't load — tap to retry"; };
+      document.body.appendChild(sc);
+      function download() {
+        var a = document.createElement("a");
+        a.href = window.ASSETS.onepager;
+        a.download = "Saad-Jameel-One-Pager.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+    });
+  })();
 
   /* ---------- Breakout game ---------- */
   (function game() {
