@@ -25,7 +25,7 @@
     var label = cv.textContent;
     cv.textContent = "Preparing CV…";
     var sc = document.createElement("script");
-    sc.src = "js/assets-cv.js?v=grow1";
+    sc.src = "js/assets-cv.js?v=perf1";
     sc.onload = function () {
       cvLoading = false;
       cv.textContent = label;
@@ -129,7 +129,7 @@
     if (window.ASSETS.ecorce) { fillProjectImages(); return; }
     projectAssetsLoading = true;
     var sc = document.createElement("script");
-    sc.src = "js/assets-projects.js?v=grow1";
+    sc.src = "js/assets-projects.js?v=perf1";
     sc.onload = function () { projectAssetsLoading = false; fillProjectImages(); };
     sc.onerror = function () { projectAssetsLoading = false; };
     document.body.appendChild(sc);
@@ -253,12 +253,13 @@
       if (Math.abs(innerWidth - lastW) < 2 && pts.length) { c.height = innerHeight; return; }
       lastW = innerWidth;
       c.width = innerWidth; c.height = innerHeight;
-      pts = Array.from({ length: Math.min(innerWidth < 640 ? 70 : 160, innerWidth / 9) }, function () {
+      pts = Array.from({ length: Math.min(innerWidth < 640 ? 38 : 160, innerWidth / 9) }, function () {
         return { x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.4 + .3, s: Math.random() * .18 + .04, tw: Math.random() * Math.PI * 2 };
       });
     }
     size(); addEventListener("resize", size);
     (function loop(t) {
+      if (document.hidden) { if (!reduced) requestAnimationFrame(loop); return; }
       ctx.clearRect(0, 0, c.width, c.height);
       var light = document.documentElement.getAttribute("data-theme") === "light";
       ctx.fillStyle = light ? "#b45309" : "#cdd9ee";
@@ -282,7 +283,7 @@
 
     function build() {
       var rect = canvas.getBoundingClientRect();
-      var dpr = Math.min(devicePixelRatio || 1, rect.width < 640 ? 1.5 : 2);
+      var dpr = Math.min(devicePixelRatio || 1, rect.width < 640 ? 1.25 : 2);
       W = rect.width; H = rect.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -293,7 +294,7 @@
       var dw = cropW * scale, dh = cropH * scale;
       var ox = (W - dw) / 2, oy = (H - dh) / 2;
       var off = document.createElement("canvas");
-      var step = W < 480 ? 4.6 : 3.4;
+      var step = W < 480 ? 6.2 : (W < 860 ? 5 : 3.4);
       off.width = Math.ceil(dw / step); off.height = Math.ceil(dh / step);
       var octx = off.getContext("2d");
       octx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, off.width, off.height);
@@ -367,7 +368,7 @@
 
     var lightPortrait = false;
     (function loop() {
-      if (!portraitVisible || !W) { requestAnimationFrame(loop); return; }
+      if (!portraitVisible || !W || document.hidden) { requestAnimationFrame(loop); return; }
       lightPortrait = document.documentElement.getAttribute("data-theme") === "light";
       ctx.clearRect(0, 0, W, H);
       for (var n = 0; n < particles.length; n++) {
@@ -455,7 +456,7 @@
       loading = true;
       playBtn.querySelector("span:last-child").textContent = "Loading…";
       var sc = document.createElement("script");
-      sc.src = "js/video.js?v=grow1";
+      sc.src = "js/video.js?v=perf1";
       sc.onload = function () { loading = false; start(); };
       sc.onerror = function () {
         loading = false;
@@ -694,7 +695,7 @@
       var label = btn.textContent;
       btn.textContent = "Preparing one-pager…";
       var sc = document.createElement("script");
-      sc.src = "js/assets-onepager.js?v=grow1";
+      sc.src = "js/assets-onepager.js?v=perf1";
       sc.onload = function () {
         loading = false; btn.textContent = label;
         if (window.ASSETS.onepager) download();
@@ -752,7 +753,7 @@
       $("#gameHint").textContent = auto ? (matchMedia("(pointer:coarse)").matches ? "Tap and drag to play" : "Click or move to play") : "Break them all";
     }
     function size() {
-      var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width < 640 ? 1.5 : 2);
+      var r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, r.width < 640 ? 1.25 : 2);
       W = r.width; H = r.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

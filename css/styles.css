@@ -926,3 +926,10 @@ html[data-theme="light"] .modal-backdrop{background:rgba(28,25,23,.45)}
   .footer-link-btn{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){.footer-link-btn{transition:none}}
+
+/* Mobile perf pass 2026-12-26: same design, cheaper paint on phones */
+@media (max-width:860px){
+  html.js-anim .reveal{filter:none;transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.16,1,.3,1) var(--d,0s);will-change:auto}
+  .glass,.modal-backdrop{backdrop-filter:none}
+  .glow-orb{display:none}
+}
