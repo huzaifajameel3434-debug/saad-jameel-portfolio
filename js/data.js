@@ -1,11 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 8 (2026-12-27): projects are only the ones Saad gives —
-   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Mediowe + Bite Club — and services
+   DATA_VERSION 9 (2027-01-02): projects are only the ones Saad gives —
+   ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Carevia + Bite Club — and services
    are only Business Websites, E-commerce Stores and Website Redesign.
    Older saved project/service lists are migrated away, while settings/
    skills/testimonials and inquiries are preserved. */
-window.DATA_VERSION = 8;
+window.DATA_VERSION = 9;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -97,7 +97,7 @@ window.DEFAULT_DATA = {
       github: "https://github.com/huzaifajameel3434-debug/velvet-pour-website"
     },
     {
-      title: "Mediowe",
+      title: "Carevia",
       accent: "Medical Clinic",
       category: "Development",
       description: "A premium medical clinic website — ECG heartbeat preloader, specialty tabs for dentistry, cardiology, pediatrics and joints, doctor profiles, a live appointment board and an online booking form.",
@@ -107,7 +107,7 @@ window.DEFAULT_DATA = {
         result: "Live on Vercel, mobile-friendly, with booking that preselects the doctor, specialty and time slot."
       },
       tags: ["Clinic Website", "Online Booking", "Animation", "Responsive"],
-      imageKey: "mediowe",
+      imageKey: "carevia",
       image: "",
       live: "https://mediowe-medical-clinic.vercel.app",
       github: "https://github.com/huzaifajameel3434-debug/mediowe-medical-clinic"
