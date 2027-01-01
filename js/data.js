@@ -1,11 +1,11 @@
 /* Default portfolio data. The site reads localStorage 'portfolioData' overrides
    (saved from admin.html) and falls back to these defaults.
-   DATA_VERSION 9 (2027-01-02): projects are only the ones Saad gives —
+   DATA_VERSION 10 (2027-01-02): projects are only the ones Saad gives —
    ÉCORCE Parfums + PowerHouse Gym + POSTURA + Velvet Pour + Carevia + Bite Club — and services
    are only Business Websites, E-commerce Stores and Website Redesign.
    Older saved project/service lists are migrated away, while settings/
    skills/testimonials and inquiries are preserved. */
-window.DATA_VERSION = 9;
+window.DATA_VERSION = 10;
 window.DEFAULT_DATA = {
   settings: {
     heroRole: "Web Developer",
@@ -109,8 +109,8 @@ window.DEFAULT_DATA = {
       tags: ["Clinic Website", "Online Booking", "Animation", "Responsive"],
       imageKey: "carevia",
       image: "",
-      live: "https://mediowe-medical-clinic.vercel.app",
-      github: "https://github.com/huzaifajameel3434-debug/mediowe-medical-clinic"
+      live: "https://carevia-medical-clinic.vercel.app",
+      github: "https://github.com/huzaifajameel3434-debug/carevia-medical-clinic"
     },
     {
       title: "Bite Club",
